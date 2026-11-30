@@ -15,3 +15,8 @@ dist/
 playlists/
 playlist excel/
 .claude/
+
+# ── IDE / outils ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.log
