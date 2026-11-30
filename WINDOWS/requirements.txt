@@ -1,7 +1,7 @@
 # ── Dépendances runtime ───────────────────────────────────────────────────────
 
 # Téléchargement & conversion audio
-yt-dlp==2026.2.21
+yt-dlp[default]==2026.11.23
 
 # Lecture fichier Excel
 openpyxl==3.1.5
@@ -10,8 +10,8 @@ openpyxl==3.1.5
 requests==2.33.0
 beautifulsoup4==4.14.3
 
-# Spotify (via spotdl — sans compte développeur)
-spotdl==4.4.3
+# Recherche des morceaux sur YouTube Music (sans compte)
+ytmusicapi==1.11.5
 
 # API YouTube (Google)
 google-api-python-client==2.190.0

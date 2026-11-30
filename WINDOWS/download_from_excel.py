@@ -7,6 +7,8 @@ import time
 import random
 import socket
 
+from matching import find_video_url
+
 def _ffmpeg_path():
     if getattr(sys, 'frozen', False):
         return sys._MEIPASS
@@ -91,11 +93,16 @@ def download_tracks(tracks, output_folder, playlist_name, on_progress=None):
         if on_progress:
             on_progress(index - 1, total, titre)
 
+        try:
+            source = find_video_url(titre) or f"ytsearch1:{titre}"
+        except Exception:
+            source = f"ytsearch1:{titre}"
+
         success = False
         for attempt in range(1, MAX_RETRIES + 1):
             try:
                 with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-                    ydl.download([titre])
+                    ydl.download([source])
                 success = True
                 break
             except Exception as e:

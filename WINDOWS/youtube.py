@@ -8,6 +8,8 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
+from matching import find_for_track, track_label
+
 SCOPES = ["https://www.googleapis.com/auth/youtube"]
 
 _KEYRING_SERVICE = "PlaylistManager"
@@ -94,13 +96,19 @@ def add_videos(youtube, playlist_id, tracks, start_index=0, on_success=None):
     for i, track in enumerate(tracks):
         if i < start_index:
             continue
+        label = track_label(track)
         try:
-            search = youtube.search().list(
-                q=track, part="snippet", type="video", maxResults=1
-            ).execute()
+            # Recherche gratuite via YouTube Music ; l'API Google (100 unités
+            # de quota par recherche) ne sert plus qu'en dernier recours.
+            video_id = find_for_track(track)
+            if not video_id:
+                search = youtube.search().list(
+                    q=label, part="snippet", type="video", maxResults=1
+                ).execute()
+                if search["items"]:
+                    video_id = search["items"][0]["id"]["videoId"]
 
-            if search["items"]:
-                video_id = search["items"][0]["id"]["videoId"]
+            if video_id:
                 youtube.playlistItems().insert(
                     part="snippet",
                     body={"snippet": {
@@ -109,7 +117,7 @@ def add_videos(youtube, playlist_id, tracks, start_index=0, on_success=None):
                     }}
                 ).execute()
 
-                print(f"[{i+1}/{total}] Ajouté : {track}")
+                print(f"[{i+1}/{total}] Ajouté : {label}")
                 time.sleep(1)
                 if on_success:
                     on_success(i + 1)
@@ -119,5 +127,5 @@ def add_videos(youtube, playlist_id, tracks, start_index=0, on_success=None):
                 r in str(e) for r in ("quotaExceeded", "dailyLimitExceeded")
             ):
                 raise QuotaExceededError(i)
-            print(f"Erreur pour {track} : {e}")
+            print(f"Erreur pour {label} : {e}")
             time.sleep(2)

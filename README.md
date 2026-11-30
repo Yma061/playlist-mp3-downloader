@@ -47,3 +47,12 @@ Télécharge tes playlists YouTube sur PC et écoute-les hors-ligne sur Android.
 1. Télécharge le fichier `.apk`
 2. Sur ton téléphone : **Paramètres → Sécurité → Autoriser les sources inconnues**
 3. Ouvre le fichier APK et installe
+
+---
+
+## ⚖️ Avertissement
+
+Playlist Manager est un projet personnel, sans lien avec Spotify, Deezer, YouTube, SoundCloud ni Apple.
+Il lit des informations publiques (titres, artistes, durées) et recherche les morceaux sur YouTube Music.
+Télécharger du contenu protégé peut être contraire aux conditions d'utilisation de ces services et au droit d'auteur :
+chaque utilisateur est responsable de l'usage qu'il en fait. Réservez-le à un usage personnel, pour des contenus dont vous avez le droit de disposer.

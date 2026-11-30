@@ -94,4 +94,4 @@ pyinstaller PlaylistManager.spec
 
 ## Technologies
 
-Python · Tkinter · yt-dlp · FastAPI · uvicorn · spotdl · Deezer API · Spotify · SoundCloud · Apple Music · YouTube Data API v3 · openpyxl · keyring · PyInstaller
+Python · Tkinter · yt-dlp · FastAPI · uvicorn · ytmusicapi · Deezer API · Spotify · SoundCloud · Apple Music · YouTube Data API v3 · openpyxl · keyring · PyInstaller

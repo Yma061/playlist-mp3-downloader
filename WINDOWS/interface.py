@@ -878,7 +878,8 @@ class DetailPage(tk.Frame):
         playlist_id = match.group(1)
 
         try:
-            from spotify import get_spotify_tracks
+            from spotify import get_spotify_playlist
+            from matching import track_label
             from youtube import get_youtube_service, create_playlist, add_videos, QuotaExceededError
 
             progress_file = os.path.join(_app_dir(), f"progression_spotify_{playlist_id}.json")
@@ -888,7 +889,7 @@ class DetailPage(tk.Frame):
                     progress = json.load(f)
 
             print("Récupération des titres Spotify...")
-            tracks = get_spotify_tracks(url)
+            tracks = get_spotify_playlist(url)["tracks"]
             total  = len(tracks)
             print(f"{total} morceaux récupérés.")
 
@@ -913,7 +914,7 @@ class DetailPage(tk.Frame):
                     raise _StopRequested()
                 with open(progress_file, "w", encoding="utf-8") as f:
                     json.dump({"playlist_id_yt": playlist_id_yt, "completed": completed, "total": total}, f)
-                track_name = tracks[completed-1] if completed <= len(tracks) else ""
+                track_name = track_label(tracks[completed-1]) if completed <= len(tracks) else ""
                 self.update_progress(completed, track_name)
 
             print("Ajout des vidéos...")
