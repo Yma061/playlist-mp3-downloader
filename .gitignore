@@ -21,3 +21,6 @@ playlist excel/
 .vscode/
 .idea/
 *.log
+
+# ── Ancien backend en ligne (dépôt privé archivé, plus utilisé) ──────────────
+MOBILE/BACKEND/
