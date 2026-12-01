@@ -25,7 +25,7 @@ def _app_dir():
 
 # ── Thèmes ────────────────────────────────────────────────────────────────────
 _THEMES = {
-    "dark":  {"BG": "#17171C", "BG2": "#1F1F26", "FG": "#F5F3F4", "FG2": "#A9A6AC",
+    "dark":  {"BG": "#17171C", "BG2": "#1F1F26", "FG": "#F5F3F4", "FG2": "#A7A9AC",
               "LOG_BG": "#121216", "LOG_FG": "#E8AEB7"},
     "light": {"BG": "#F5F3F4", "BG2": "#E7E3E5", "FG": "#17171C", "FG2": "#5F5A62",
               "LOG_BG": "#FBF9FA", "LOG_FG": "#8A4B56"},
@@ -38,7 +38,7 @@ LOG_BG = _THEMES["dark"]["LOG_BG"]; LOG_FG = _THEMES["dark"]["LOG_FG"]
 # Identité visuelle : rose, argent et un rose argenté intermédiaire.
 ACCENT1 = "#E8AEB7"   # rose
 ACCENT2 = "#C0C0C0"   # argent
-ACCENT3 = "#C9A9B0"   # rose argenté
+ACCENT3 = "#D9829A"   # rose argenté
 ON_ACCENT = "#17171C" # texte sur fond d'accent (couleurs claires)
 FONT       = ("Segoe UI", 11)
 FONT_TITLE = ("Segoe UI", 22, "bold")

@@ -263,7 +263,7 @@ HTML = r"""<!DOCTYPE html>
   body{font-family:system-ui,sans-serif;background:#17171C;color:#F5F3F4;min-height:100vh;padding:24px;padding-bottom:100px}
   h1{font-size:1.5rem;font-weight:700;margin-bottom:24px;color:#E8AEB7}
   .card{background:#1F1F26;border-radius:12px;padding:20px;margin-bottom:20px}
-  .card h2{font-size:1rem;font-weight:600;margin-bottom:12px;color:#A9A6AC}
+  .card h2{font-size:1rem;font-weight:600;margin-bottom:12px;color:#A7A9AC}
   input[type=url],input[type=text]{width:100%;padding:10px 14px;border-radius:8px;
     border:1px solid #33333D;background:#17171C;color:#F5F3F4;font-size:14px;outline:none}
   input[type=url]:focus,input[type=text]:focus{border-color:#E8AEB7}
@@ -278,14 +278,14 @@ HTML = r"""<!DOCTYPE html>
   .progress-box{margin-top:14px;padding:12px;background:#17171C;border-radius:8px;display:none}
   .bar-bg{background:#33333D;border-radius:4px;height:8px;margin:8px 0}
   .bar{background:#E8AEB7;height:8px;border-radius:4px;transition:width .3s}
-  .status{font-size:13px;color:#A9A6AC;margin-top:4px}
+  .status{font-size:13px;color:#A7A9AC;margin-top:4px}
   .playlist{margin-bottom:10px;background:#17171C;border-radius:8px;overflow:hidden}
   .pl-header{display:flex;align-items:center;justify-content:space-between;
              padding:12px;cursor:pointer;user-select:none}
   .pl-header:hover{background:#23232B}
   .pl-name{font-weight:600;color:#E8AEB7;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pl-tracks{display:none}
-  .track{font-size:13px;color:#A9A6AC;padding:10px 12px 10px 20px;cursor:pointer;
+  .track{font-size:13px;color:#A7A9AC;padding:10px 12px 10px 20px;cursor:pointer;
          border-top:1px solid #1F1F26;display:flex;align-items:center;gap:10px}
   .track:hover{background:#1F1F26;color:#F5F3F4}
   .track.active{color:#E8AEB7;background:#2A2026}
@@ -301,9 +301,9 @@ HTML = r"""<!DOCTYPE html>
               display:none;align-items:center;gap:12px;z-index:100}
   #player-info{flex:1;min-width:0}
   #player-title{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #player-pl{font-size:12px;color:#A9A6AC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #player-pl{font-size:12px;color:#A7A9AC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .progress-row{display:flex;align-items:center;gap:6px;margin-top:4px}
-  .time{font-size:11px;color:#A9A6AC;flex-shrink:0}
+  .time{font-size:11px;color:#A7A9AC;flex-shrink:0}
   input[type=range]{flex:1;height:3px;accent-color:#E8AEB7;cursor:pointer}
   .ctrl-btn{background:none;border:none;color:#F5F3F4;font-size:22px;cursor:pointer;padding:4px;line-height:1}
   #play-pause{background:#E8AEB7;border:none;color:#17171C;width:38px;height:38px;
@@ -319,7 +319,7 @@ HTML = r"""<!DOCTYPE html>
 
 <div class="card">
   <h2>Connexion depuis le téléphone</h2>
-  <p style="font-size:13px;color:#A9A6AC;margin-bottom:10px">
+  <p style="font-size:13px;color:#A7A9AC;margin-bottom:10px">
     Ouvrez cette adresse sur votre téléphone :<br>
     (ou laissez l'app Android la détecter automatiquement)
   </p>
@@ -424,7 +424,7 @@ async function loadLibrary() {
         <span class="pl-name">📁 ${pl.name} (${pl.tracks.length} titre${pl.tracks.length > 1 ? 's' : ''})</span>
         <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
           <button class="btn-del" data-name="${pl.name}" onclick="event.stopPropagation();askDelete(this)">🗑</button>
-          <span style="color:#A9A6AC;font-size:12px">▼</span>
+          <span style="color:#A7A9AC;font-size:12px">▼</span>
         </div>
       </div>
       <div class="pl-tracks">

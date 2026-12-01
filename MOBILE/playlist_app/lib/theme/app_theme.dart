@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 // ── Identité visuelle ───────────────────────────────────────────────────────
 const kAccentRose    = Color(0xFFE8AEB7); // couleur principale
 const kAccentSilver  = Color(0xFFC0C0C0); // couleur secondaire
-const kAccentMauve   = Color(0xFFC9A9B0); // rose argenté intermédiaire
+const kAccentMauve   = Color(0xFFD9829A); // rose argenté intermédiaire
 const kRoseDeep      = Color(0xFF6E4A52); // rose foncé (dégradés, texte blanc)
 const kOnAccent      = Color(0xFF17171C); // texte sur fond rose ou argent
 
 const kBg            = Color(0xFF17171C);
 const kBg2           = Color(0xFF1F1F26);
 const kText          = Color(0xFFF5F3F4);
-const kMuted         = Color(0xFFA9A6AC);
+const kMuted         = Color(0xFFA7A9AC);
 
 // Couleurs des services tiers (conservées pour les reconnaître)
 const kAccentSpotify    = Color(0xFF1db954);
