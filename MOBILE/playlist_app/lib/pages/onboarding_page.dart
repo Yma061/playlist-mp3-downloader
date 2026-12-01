@@ -18,26 +18,26 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final _pages = const [
     _OnboardStep(
       icon: Icons.music_note,
-      color: kAccentGreen,
+      color: kAccentRose,
       title: 'Bienvenue !',
       body: 'Playlist Manager te permet de télécharger tes playlists YouTube sur ordinateur et de les écouter hors-ligne sur ton téléphone.',
     ),
     _OnboardStep(
       icon: Icons.computer,
-      color: kAccentBlue,
+      color: kAccentSilver,
       title: 'Installe le serveur bureau',
       body: 'Télécharge et lance le serveur desktop sur ton PC ou Mac. Il s\'occupe de télécharger la musique depuis YouTube.',
       hasGithubButton: true,
     ),
     _OnboardStep(
       icon: Icons.wifi,
-      color: Color(0xFF8b5cf6),
+      color: kAccentMauve,
       title: 'Même réseau Wi-Fi',
       body: 'Connecte ton téléphone et ton ordinateur au même réseau Wi-Fi. Le serveur bureau doit être lancé.',
     ),
     _OnboardStep(
       icon: Icons.sync,
-      color: kAccentGreen,
+      color: kAccentRose,
       title: 'Synchronise ta musique',
       body: 'Dans la bibliothèque, appuie sur "Sync bureau". L\'app détecte automatiquement ton PC et transfère les playlists.',
     ),
@@ -98,7 +98,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   width: i == _page ? 20 : 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: i == _page ? kAccentGreen : Colors.grey.shade400,
+                    color: i == _page ? kAccentRose : Colors.grey.shade400,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -113,8 +113,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 child: ElevatedButton(
                   onPressed: _next,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: kAccentGreen,
-                    foregroundColor: Colors.white,
+                    backgroundColor: kAccentRose,
+                    foregroundColor: kOnAccent,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14)),
                     textStyle: const TextStyle(
@@ -182,8 +182,8 @@ class _OnboardStep extends StatelessWidget {
               icon: const Icon(Icons.open_in_new, size: 18),
               label: const Text('Télécharger sur GitHub'),
               style: OutlinedButton.styleFrom(
-                foregroundColor: kAccentBlue,
-                side: const BorderSide(color: kAccentBlue),
+                foregroundColor: kAccentSilver,
+                side: const BorderSide(color: kAccentSilver),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10)),
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),

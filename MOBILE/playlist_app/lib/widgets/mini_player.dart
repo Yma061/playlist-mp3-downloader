@@ -38,8 +38,8 @@ class MiniPlayer extends StatelessWidget {
           // Barre de progression
           LinearProgressIndicator(
             value: progress.clamp(0.0, 1.0),
-            color: kAccentGreen,
-            backgroundColor: kAccentGreen.withValues(alpha: 0.15),
+            color: kAccentRose,
+            backgroundColor: kAccentRose.withValues(alpha: 0.15),
             minHeight: 3,
           ),
           Padding(
@@ -48,9 +48,9 @@ class MiniPlayer extends StatelessWidget {
               children: [
                 // Icône
                 CircleAvatar(
-                  backgroundColor: kAccentGreen.withValues(alpha: 0.15),
+                  backgroundColor: kAccentRose.withValues(alpha: 0.15),
                   child: const Icon(Icons.music_note,
-                      color: kAccentGreen, size: 20),
+                      color: kAccentRose, size: 20),
                 ),
                 const SizedBox(width: 12),
 
@@ -85,7 +85,7 @@ class MiniPlayer extends StatelessWidget {
                 IconButton(
                   icon: const Icon(Icons.skip_previous),
                   onPressed: () => context.read<MusicService>().playPrev(),
-                  color: kAccentGreen,
+                  color: kAccentRose,
                 ),
                 IconButton(
                   icon: Icon(
@@ -93,12 +93,12 @@ class MiniPlayer extends StatelessWidget {
                     size: 36,
                   ),
                   onPressed: () => context.read<MusicService>().playPause(),
-                  color: kAccentGreen,
+                  color: kAccentRose,
                 ),
                 IconButton(
                   icon: const Icon(Icons.skip_next),
                   onPressed: () => context.read<MusicService>().playNext(),
-                  color: kAccentGreen,
+                  color: kAccentRose,
                 ),
               ],
             ),

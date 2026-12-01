@@ -41,7 +41,7 @@ class PlayerPage extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF1db954), Color(0xFF121212)],
+            colors: [kRoseDeep, kBg],
             stops: [0.0, 0.5],
           ),
         ),
@@ -58,7 +58,7 @@ class PlayerPage extends StatelessWidget {
                   height: 240,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
-                    color: kAccentGreen.withValues(alpha: 0.25),
+                    color: kAccentRose.withValues(alpha: 0.25),
                     boxShadow: [
                       BoxShadow(
                           color: Colors.black.withValues(alpha: 0.5),

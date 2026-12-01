@@ -126,8 +126,8 @@ class _SyncPageState extends State<SyncPage> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kAccentGreen,
-        foregroundColor: Colors.white,
+        backgroundColor: kAccentRose,
+        foregroundColor: kOnAccent,
         title: const Text('Sync avec le bureau',
             style: TextStyle(fontWeight: FontWeight.bold)),
       ),
@@ -145,12 +145,12 @@ class _SyncPageState extends State<SyncPage> {
                     onPressed: _searching || _syncing ? null : _discover,
                     icon: _searching
                         ? const SizedBox(width: 18, height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                            child: CircularProgressIndicator(strokeWidth: 2, color: kOnAccent))
                         : const Icon(Icons.wifi_find),
                     label: Text(_searching ? 'Recherche...' : 'Détecter automatiquement'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: kAccentGreen,
-                      foregroundColor: Colors.white,
+                      backgroundColor: kAccentRose,
+                      foregroundColor: kOnAccent,
                       minimumSize: const Size.fromHeight(48),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
@@ -174,20 +174,20 @@ class _SyncPageState extends State<SyncPage> {
                     OutlinedButton(
                       onPressed: _searching || _syncing ? null : _connectManual,
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: kAccentGreen),
+                        side: const BorderSide(color: kAccentRose),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                       ),
-                      child: const Text('Connecter', style: TextStyle(color: kAccentGreen)),
+                      child: const Text('Connecter', style: TextStyle(color: kAccentRose)),
                     ),
                   ]),
                   if (_host != null) ...[
                     const SizedBox(height: 10),
                     Row(children: [
-                      const Icon(Icons.check_circle, color: kAccentGreen, size: 16),
+                      const Icon(Icons.check_circle, color: kAccentRose, size: 16),
                       const SizedBox(width: 6),
                       Text('Connecté : $_host',
-                          style: const TextStyle(color: kAccentGreen, fontSize: 13)),
+                          style: const TextStyle(color: kAccentRose, fontSize: 13)),
                     ]),
                   ],
                   if (_error != null) ...[
@@ -216,7 +216,7 @@ class _SyncPageState extends State<SyncPage> {
                       title: Text(pl.name, style: const TextStyle(fontWeight: FontWeight.w600)),
                       subtitle: Text('${pl.tracks.length} titres',
                           style: TextStyle(fontSize: 12, color: fg2)),
-                      activeColor: kAccentGreen,
+                      activeColor: kAccentRose,
                       contentPadding: EdgeInsets.zero,
                       dense: true,
                     );
@@ -232,14 +232,14 @@ class _SyncPageState extends State<SyncPage> {
                     child: ElevatedButton(
                       onPressed: (_syncing || _selected.isEmpty) ? null : _startSync,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: kAccentGreen,
-                        foregroundColor: Colors.white,
+                        backgroundColor: kAccentRose,
+                        foregroundColor: kOnAccent,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                       child: _syncing
                           ? const SizedBox(width: 22, height: 22,
-                              child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
+                              child: CircularProgressIndicator(color: kOnAccent, strokeWidth: 2.5))
                           : const Text('Synchroniser'),
                     ),
                   ),
@@ -277,12 +277,12 @@ class _SyncPageState extends State<SyncPage> {
                       if (_syncing && _total > 0) ...[
                         Text('$_done / $_total',
                             style: const TextStyle(fontWeight: FontWeight.bold,
-                                color: kAccentGreen, fontSize: 15)),
+                                color: kAccentRose, fontSize: 15)),
                         const SizedBox(height: 8),
                         LinearProgressIndicator(
                           value: _total > 0 ? _done / _total : 0,
-                          color: kAccentGreen,
-                          backgroundColor: kAccentGreen.withValues(alpha: 0.2),
+                          color: kAccentRose,
+                          backgroundColor: kAccentRose.withValues(alpha: 0.2),
                           minHeight: 8,
                           borderRadius: BorderRadius.circular(4),
                         ),

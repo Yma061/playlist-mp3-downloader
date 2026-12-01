@@ -25,19 +25,21 @@ def _app_dir():
 
 # ── Thèmes ────────────────────────────────────────────────────────────────────
 _THEMES = {
-    "dark":  {"BG": "#1e1e2e", "BG2": "#2a2a3d", "FG": "#f1f5f9", "FG2": "#94a3b8",
-              "LOG_BG": "#0f0f1a", "LOG_FG": "#a0f0a0"},
-    "light": {"BG": "#f0f0f8", "BG2": "#dcdcec", "FG": "#1a1a2e", "FG2": "#555577",
-              "LOG_BG": "#e8ffe8", "LOG_FG": "#1a5c1a"},
+    "dark":  {"BG": "#17171C", "BG2": "#1F1F26", "FG": "#F5F3F4", "FG2": "#A9A6AC",
+              "LOG_BG": "#121216", "LOG_FG": "#E8AEB7"},
+    "light": {"BG": "#F5F3F4", "BG2": "#E7E3E5", "FG": "#17171C", "FG2": "#5F5A62",
+              "LOG_BG": "#FBF9FA", "LOG_FG": "#8A4B56"},
 }
 _current_theme = "dark"
 BG = _THEMES["dark"]["BG"];  BG2 = _THEMES["dark"]["BG2"]
 FG = _THEMES["dark"]["FG"];  FG2 = _THEMES["dark"]["FG2"]
 LOG_BG = _THEMES["dark"]["LOG_BG"]; LOG_FG = _THEMES["dark"]["LOG_FG"]
 
-ACCENT1 = "#7c3aed"
-ACCENT2 = "#0ea5e9"
-ACCENT3 = "#10b981"
+# Identité visuelle : rose, argent et un rose argenté intermédiaire.
+ACCENT1 = "#E8AEB7"   # rose
+ACCENT2 = "#C0C0C0"   # argent
+ACCENT3 = "#C9A9B0"   # rose argenté
+ON_ACCENT = "#17171C" # texte sur fond d'accent (couleurs claires)
 FONT       = ("Segoe UI", 11)
 FONT_TITLE = ("Segoe UI", 22, "bold")
 FONT_H2    = ("Segoe UI", 14, "bold")
@@ -255,8 +257,8 @@ class HomePage(tk.Frame):
         top.pack(fill="x", padx=20, pady=(12, 0))
         icon = "☀" if _current_theme == "dark" else "🌙"
         tk.Button(top, text=t("lang_btn"), font=("Segoe UI", 12, "bold"),
-                  bg=ACCENT1, fg="white", bd=0, cursor="hand2",
-                  activebackground=_lighten(ACCENT1), activeforeground="white",
+                  bg=ACCENT1, fg=ON_ACCENT, bd=0, cursor="hand2",
+                  activebackground=_lighten(ACCENT1), activeforeground=ON_ACCENT,
                   padx=14, pady=6, command=self.app.toggle_lang
                   ).pack(side="right", padx=(6, 0))
         tk.Button(top, text=f"{icon} " + t("theme_dark" if _current_theme == "dark" else "theme_light").split()[1],
@@ -277,9 +279,9 @@ class HomePage(tk.Frame):
 
         # ── Bouton mobile ────────────────────────────────────────────────────
         tk.Button(self, text="📱  Télécharger sur mobile",
-                  font=("Segoe UI", 14, "bold"), bg=ACCENT3, fg="white",
+                  font=("Segoe UI", 14, "bold"), bg=ACCENT3, fg=ON_ACCENT,
                   bd=0, cursor="hand2", relief="flat",
-                  activebackground=_lighten(ACCENT3), activeforeground="white",
+                  activebackground=_lighten(ACCENT3), activeforeground=ON_ACCENT,
                   padx=40, pady=18,
                   command=lambda: webbrowser.open("http://localhost:8888")
                   ).pack(pady=(24, 0))
@@ -313,9 +315,9 @@ class HomePage(tk.Frame):
         color = card["color"]
         frame = tk.Frame(parent, bg=color, cursor="hand2", padx=24, pady=20, bd=0)
         frame.pack(side="left", padx=14)
-        tk.Label(frame, text=card["icon"],             font=("Segoe UI", 28), bg=color, fg="white").pack()
-        tk.Label(frame, text=t(card["title_key"]),     font=FONT_H2,          bg=color, fg="white").pack(pady=(6,4))
-        tk.Label(frame, text=t(card["desc_key"]),      font=FONT_SMALL,       bg=color, fg="white",
+        tk.Label(frame, text=card["icon"],             font=("Segoe UI", 28), bg=color, fg=ON_ACCENT).pack()
+        tk.Label(frame, text=t(card["title_key"]),     font=FONT_H2,          bg=color, fg=ON_ACCENT).pack(pady=(6,4))
+        tk.Label(frame, text=t(card["desc_key"]),      font=FONT_SMALL,       bg=color, fg=ON_ACCENT,
                  justify="center").pack()
         def _on_click(e, m=card["mode"]):
             if m == "streaming":
@@ -363,19 +365,19 @@ class StreamingSelectPage(tk.Frame):
         header = tk.Frame(self, bg=ACCENT1, pady=16)
         header.pack(fill="x")
         tk.Button(header, text=t("back"), font=FONT_SMALL,
-                  bg=ACCENT1, fg="white", bd=0, cursor="hand2",
-                  activebackground=_lighten(ACCENT1), activeforeground="white",
+                  bg=ACCENT1, fg=ON_ACCENT, bd=0, cursor="hand2",
+                  activebackground=_lighten(ACCENT1), activeforeground=ON_ACCENT,
                   command=self.app.show_home).pack(side="left", padx=16)
         tk.Label(header, text=t("card_streaming_title"), font=FONT_H2,
-                 bg=ACCENT1, fg="white").pack(side="left", padx=8)
+                 bg=ACCENT1, fg=ON_ACCENT).pack(side="left", padx=8)
         icon = "☀" if _current_theme == "dark" else "🌙"
         tk.Button(header, text=t("lang_btn"), font=("Segoe UI", 12, "bold"),
-                  bg="white", fg=ACCENT1, bd=0, cursor="hand2",
-                  activebackground="#eeeeee", activeforeground=ACCENT1,
+                  bg=ON_ACCENT, fg=ACCENT1, bd=0, cursor="hand2",
+                  activebackground="#272730", activeforeground=ACCENT1,
                   padx=14, pady=6,
                   command=self.app.toggle_lang).pack(side="right", padx=(6, 16))
         tk.Button(header, text=icon, font=FONT_SMALL,
-                  bg=ACCENT1, fg="white", bd=0, cursor="hand2",
+                  bg=ACCENT1, fg=ON_ACCENT, bd=0, cursor="hand2",
                   activebackground=_lighten(ACCENT1),
                   command=self.app.toggle_theme).pack(side="right", padx=4)
 
@@ -398,9 +400,9 @@ class StreamingSelectPage(tk.Frame):
         color = card["color"]
         frame = tk.Frame(parent, bg=color, cursor="hand2", padx=26, pady=20, bd=0)
         frame.pack(side="left", padx=14)
-        tk.Label(frame, text=card["icon"],           font=("Segoe UI", 32), bg=color, fg="white").pack()
-        tk.Label(frame, text=t(card["title_key"]),   font=FONT_H2,          bg=color, fg="white").pack(pady=(8, 4))
-        tk.Label(frame, text=t(card["desc_key"]),    font=FONT_SMALL,       bg=color, fg="white",
+        tk.Label(frame, text=card["icon"],           font=("Segoe UI", 32), bg=color, fg=ON_ACCENT).pack()
+        tk.Label(frame, text=t(card["title_key"]),   font=FONT_H2,          bg=color, fg=ON_ACCENT).pack(pady=(8, 4))
+        tk.Label(frame, text=t(card["desc_key"]),    font=FONT_SMALL,       bg=color, fg=ON_ACCENT,
                  justify="center").pack()
         for w in [frame] + frame.winfo_children():
             w.bind("<Button-1>", lambda e, m=card["mode"]: self.app.show_detail(m))
@@ -503,19 +505,19 @@ class DetailPage(tk.Frame):
         header = tk.Frame(self, bg=color, pady=16)
         header.pack(fill="x")
         tk.Button(header, text=t("back"), font=FONT_SMALL,
-                  bg=color, fg="white", bd=0, cursor="hand2",
-                  activebackground=_lighten(color), activeforeground="white",
+                  bg=color, fg=ON_ACCENT, bd=0, cursor="hand2",
+                  activebackground=_lighten(color), activeforeground=ON_ACCENT,
                   command=self.app.show_home).pack(side="left", padx=16)
         tk.Label(header, text=t(self.cfg["title_key"]), font=FONT_H2,
-                 bg=color, fg="white").pack(side="left", padx=8)
+                 bg=color, fg=ON_ACCENT).pack(side="left", padx=8)
         icon = "☀" if _current_theme == "dark" else "🌙"
         tk.Button(header, text=t("lang_btn"), font=("Segoe UI", 12, "bold"),
-                  bg="white", fg=color, bd=0, cursor="hand2",
-                  activebackground="#eeeeee", activeforeground=color,
+                  bg=ON_ACCENT, fg=color, bd=0, cursor="hand2",
+                  activebackground="#272730", activeforeground=color,
                   padx=14, pady=6,
                   command=self.app.toggle_lang).pack(side="right", padx=(6, 16))
         tk.Button(header, text=icon, font=FONT_SMALL,
-                  bg=color, fg="white", bd=0, cursor="hand2",
+                  bg=color, fg=ON_ACCENT, bd=0, cursor="hand2",
                   activebackground=_lighten(color),
                   command=self.app.toggle_theme).pack(side="right", padx=4)
 
@@ -542,8 +544,8 @@ class DetailPage(tk.Frame):
 
         # ── Bouton Lancer ────────────────────────────────────────────────────
         self.btn_launch = tk.Button(body, text=t("launch"), font=FONT_H2,
-                                    bg=color, fg="white", bd=0, cursor="hand2",
-                                    activebackground=_lighten(color), activeforeground="white",
+                                    bg=color, fg=ON_ACCENT, bd=0, cursor="hand2",
+                                    activebackground=_lighten(color), activeforeground=ON_ACCENT,
                                     pady=10, command=self._launch)
         self.btn_launch.pack(pady=(16, 0))
 
@@ -577,8 +579,8 @@ class DetailPage(tk.Frame):
 
         self.btn_open_folder = tk.Button(
             self._btn_row, text=t("open_folder"), font=FONT,
-            bg=color, fg="white", bd=0, cursor="hand2",
-            activebackground=_lighten(color), activeforeground="white",
+            bg=color, fg=ON_ACCENT, bd=0, cursor="hand2",
+            activebackground=_lighten(color), activeforeground=ON_ACCENT,
             padx=12, pady=6,
             command=self._open_folder)
 
@@ -628,7 +630,7 @@ class DetailPage(tk.Frame):
             color = self.cfg["color"]
             filetypes = inp.get("filetypes", [("All", "*.*")])
             tk.Button(row, text=t("browse"), font=FONT_SMALL,
-                      bg=color, fg="white", bd=0, cursor="hand2",
+                      bg=color, fg=ON_ACCENT, bd=0, cursor="hand2",
                       activebackground=_lighten(color),
                       command=lambda v=var, en=entry, ft=filetypes: self._browse(v, en, ft)
                       ).pack(side="left", padx=(6, 0), ipady=4, ipadx=6)
@@ -1158,18 +1160,18 @@ def _help_header(page, color, title, back_cmd):
     header = tk.Frame(page, bg=color, pady=16)
     header.pack(fill="x")
     tk.Button(header, text=t("back"), font=FONT_SMALL,
-              bg=color, fg="white", bd=0, cursor="hand2",
-              activebackground=_lighten(color), activeforeground="white",
+              bg=color, fg=ON_ACCENT, bd=0, cursor="hand2",
+              activebackground=_lighten(color), activeforeground=ON_ACCENT,
               command=back_cmd).pack(side="left", padx=16)
     tk.Label(header, text=title, font=FONT_H2,
-             bg=color, fg="white").pack(side="left", padx=8)
+             bg=color, fg=ON_ACCENT).pack(side="left", padx=8)
 
 
 def _help_steps(body, steps, color):
     for title, substeps in steps:
         f = tk.Frame(body, bg=color, padx=10, pady=4)
         f.pack(fill="x", pady=(14, 0))
-        tk.Label(f, text=title, font=FONT_H2, bg=color, fg="white").pack(side="left")
+        tk.Label(f, text=title, font=FONT_H2, bg=color, fg=ON_ACCENT).pack(side="left")
         for sub in substeps:
             row = tk.Frame(body, bg=BG)
             row.pack(fill="x", padx=10, pady=2)

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 class ModeCard extends StatelessWidget {
   final Color color;
@@ -38,17 +39,17 @@ class ModeCard extends StatelessWidget {
                 children: [
                   Text(title,
                       style: const TextStyle(
-                          color: Colors.white,
+                          color: kOnAccent,
                           fontSize: 17,
                           fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
                   Text(desc,
-                      style: const TextStyle(
-                          color: Colors.white70, fontSize: 13)),
+                      style: TextStyle(
+                          color: kOnAccent.withValues(alpha: 0.7), fontSize: 13)),
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios, color: Colors.white70, size: 16),
+            Icon(Icons.arrow_forward_ios, color: kOnAccent.withValues(alpha: 0.7), size: 16),
           ],
         ),
       ),

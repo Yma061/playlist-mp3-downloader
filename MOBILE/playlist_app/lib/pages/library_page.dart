@@ -19,8 +19,8 @@ class LibraryPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: kAccentGreen,
-        foregroundColor: Colors.white,
+        backgroundColor: kAccentRose,
+        foregroundColor: kOnAccent,
         title: Text(loc.t('library_title'),
             style: const TextStyle(fontWeight: FontWeight.bold)),
         automaticallyImplyLeading: false,
@@ -34,8 +34,8 @@ class LibraryPage extends StatelessWidget {
             child: ElevatedButton(
               onPressed: loc.toggle,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: kAccentGreen,
+                backgroundColor: kOnAccent,
+                foregroundColor: kAccentRose,
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20)),
@@ -48,8 +48,8 @@ class LibraryPage extends StatelessWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: kAccentGreen,
-        foregroundColor: Colors.white,
+        backgroundColor: kAccentRose,
+        foregroundColor: kOnAccent,
         icon: const Icon(Icons.download),
         label: const Text('Sync bureau'),
         onPressed: () => Navigator.push(context,
@@ -87,9 +87,9 @@ class LibraryPage extends StatelessWidget {
                         horizontal: 16, vertical: 8),
                     leading: CircleAvatar(
                       backgroundColor:
-                          kAccentGreen.withValues(alpha: isCurrent ? 1 : 0.15),
+                          kAccentRose.withValues(alpha: isCurrent ? 1 : 0.15),
                       child: Icon(Icons.queue_music,
-                          color: isCurrent ? Colors.white : kAccentGreen),
+                          color: isCurrent ? kOnAccent : kAccentRose),
                     ),
                     title: Text(pl.name,
                         style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -104,7 +104,7 @@ class LibraryPage extends StatelessWidget {
                             isCurrent && music.isPlaying
                                 ? Icons.pause_circle
                                 : Icons.play_circle,
-                            color: kAccentGreen,
+                            color: kAccentRose,
                             size: 36,
                           ),
                           onPressed: () {

@@ -25,7 +25,7 @@ class LibraryDetailPage extends StatelessWidget {
           SliverAppBar(
             expandedHeight: 260,
             pinned: true,
-            backgroundColor: kAccentGreen,
+            backgroundColor: kRoseDeep,
             foregroundColor: Colors.white,
             flexibleSpace: FlexibleSpaceBar(
               titlePadding:
@@ -38,7 +38,7 @@ class LibraryDetailPage extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF1db954), Color(0xFF121212)],
+                    colors: [kRoseDeep, kBg],
                   ),
                 ),
                 child: Column(
@@ -82,8 +82,8 @@ class LibraryDetailPage extends StatelessWidget {
                       icon: const Icon(Icons.play_arrow_rounded),
                       label: const Text('Lire tout'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: kAccentGreen,
-                        foregroundColor: Colors.white,
+                        backgroundColor: kAccentRose,
+                        foregroundColor: kOnAccent,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(24)),
@@ -102,8 +102,8 @@ class LibraryDetailPage extends StatelessWidget {
                       icon: const Icon(Icons.shuffle_rounded),
                       label: const Text('Aléatoire'),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: kAccentGreen,
-                        side: const BorderSide(color: kAccentGreen),
+                        foregroundColor: kAccentRose,
+                        side: const BorderSide(color: kAccentRose),
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(24)),
@@ -136,17 +136,17 @@ class LibraryDetailPage extends StatelessWidget {
                   leading: CircleAvatar(
                     radius: 18,
                     backgroundColor: isCurrent
-                        ? kAccentGreen
-                        : kAccentGreen.withValues(alpha: 0.1),
+                        ? kAccentRose
+                        : kAccentRose.withValues(alpha: 0.1),
                     child: isCurrent && music.isPlaying
                         ? const Icon(Icons.volume_up,
-                            color: Colors.white, size: 16)
+                            color: kOnAccent, size: 16)
                         : Text('${i + 1}',
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                               color:
-                                  isCurrent ? Colors.white : kAccentGreen,
+                                  isCurrent ? kOnAccent : kAccentRose,
                             )),
                   ),
                   title: Text(
@@ -155,7 +155,7 @@ class LibraryDetailPage extends StatelessWidget {
                       fontWeight: isCurrent
                           ? FontWeight.bold
                           : FontWeight.normal,
-                      color: isCurrent ? kAccentGreen : null,
+                      color: isCurrent ? kAccentRose : null,
                       fontSize: 14,
                     ),
                     overflow: TextOverflow.ellipsis,
@@ -166,7 +166,7 @@ class LibraryDetailPage extends StatelessWidget {
                             music.isPlaying
                                 ? Icons.pause_circle
                                 : Icons.play_circle,
-                            color: kAccentGreen,
+                            color: kAccentRose,
                             size: 30,
                           ),
                           onPressed: () =>

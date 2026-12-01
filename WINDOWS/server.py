@@ -177,8 +177,8 @@ def manifest():
         "short_name": "Playlist",
         "start_url": "/",
         "display": "standalone",
-        "background_color": "#0f172a",
-        "theme_color": "#0f172a",
+        "background_color": "#17171C",
+        "theme_color": "#17171C",
         "icons": [
             {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
             {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -251,7 +251,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#17171C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Playlist">
@@ -260,53 +260,53 @@ HTML = r"""<!DOCTYPE html>
 <title>Playlist Manager</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;padding:24px;padding-bottom:100px}
-  h1{font-size:1.5rem;font-weight:700;margin-bottom:24px;color:#4ade80}
-  .card{background:#1e293b;border-radius:12px;padding:20px;margin-bottom:20px}
-  .card h2{font-size:1rem;font-weight:600;margin-bottom:12px;color:#94a3b8}
+  body{font-family:system-ui,sans-serif;background:#17171C;color:#F5F3F4;min-height:100vh;padding:24px;padding-bottom:100px}
+  h1{font-size:1.5rem;font-weight:700;margin-bottom:24px;color:#E8AEB7}
+  .card{background:#1F1F26;border-radius:12px;padding:20px;margin-bottom:20px}
+  .card h2{font-size:1rem;font-weight:600;margin-bottom:12px;color:#A9A6AC}
   input[type=url],input[type=text]{width:100%;padding:10px 14px;border-radius:8px;
-    border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:14px;outline:none}
-  input[type=url]:focus,input[type=text]:focus{border-color:#4ade80}
+    border:1px solid #33333D;background:#17171C;color:#F5F3F4;font-size:14px;outline:none}
+  input[type=url]:focus,input[type=text]:focus{border-color:#E8AEB7}
   button{padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:14px}
-  .btn-green{background:#4ade80;color:#0f172a}
-  .btn-green:hover{background:#22c55e}
+  .btn-green{background:#E8AEB7;color:#17171C}
+  .btn-green:hover{background:#F0C2C9}
   .btn-green:disabled{opacity:.5;cursor:not-allowed}
   .btn-del{background:#ef4444;color:#fff;border:none;border-radius:6px;
            padding:5px 10px;cursor:pointer;font-size:12px;font-weight:600}
   .btn-del:hover{background:#dc2626}
   .row{display:flex;gap:10px;margin-top:10px}
-  .progress-box{margin-top:14px;padding:12px;background:#0f172a;border-radius:8px;display:none}
-  .bar-bg{background:#334155;border-radius:4px;height:8px;margin:8px 0}
-  .bar{background:#4ade80;height:8px;border-radius:4px;transition:width .3s}
-  .status{font-size:13px;color:#94a3b8;margin-top:4px}
-  .playlist{margin-bottom:10px;background:#0f172a;border-radius:8px;overflow:hidden}
+  .progress-box{margin-top:14px;padding:12px;background:#17171C;border-radius:8px;display:none}
+  .bar-bg{background:#33333D;border-radius:4px;height:8px;margin:8px 0}
+  .bar{background:#E8AEB7;height:8px;border-radius:4px;transition:width .3s}
+  .status{font-size:13px;color:#A9A6AC;margin-top:4px}
+  .playlist{margin-bottom:10px;background:#17171C;border-radius:8px;overflow:hidden}
   .pl-header{display:flex;align-items:center;justify-content:space-between;
              padding:12px;cursor:pointer;user-select:none}
-  .pl-header:hover{background:#162032}
-  .pl-name{font-weight:600;color:#4ade80;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pl-header:hover{background:#23232B}
+  .pl-name{font-weight:600;color:#E8AEB7;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pl-tracks{display:none}
-  .track{font-size:13px;color:#94a3b8;padding:10px 12px 10px 20px;cursor:pointer;
-         border-top:1px solid #1e293b;display:flex;align-items:center;gap:10px}
-  .track:hover{background:#1e293b;color:#e2e8f0}
-  .track.active{color:#4ade80;background:#0d2137}
-  .track-num{color:#475569;font-size:12px;width:22px;text-align:right;flex-shrink:0}
-  .empty{color:#475569;font-size:14px;text-align:center;padding:20px}
-  .ip-badge{display:inline-block;background:#1e3a5f;color:#60a5fa;
+  .track{font-size:13px;color:#A9A6AC;padding:10px 12px 10px 20px;cursor:pointer;
+         border-top:1px solid #1F1F26;display:flex;align-items:center;gap:10px}
+  .track:hover{background:#1F1F26;color:#F5F3F4}
+  .track.active{color:#E8AEB7;background:#2A2026}
+  .track-num{color:#6E6A72;font-size:12px;width:22px;text-align:right;flex-shrink:0}
+  .empty{color:#6E6A72;font-size:14px;text-align:center;padding:20px}
+  .ip-badge{display:inline-block;background:#2A2026;color:#E8AEB7;
             padding:6px 14px;border-radius:20px;font-size:13px;font-family:monospace}
-  #install-banner{background:#1e3a5f;border-radius:10px;padding:12px 16px;
-                  margin-bottom:20px;font-size:13px;color:#93c5fd;display:none;line-height:1.6}
+  #install-banner{background:#2A2026;border-radius:10px;padding:12px 16px;
+                  margin-bottom:20px;font-size:13px;color:#F0C2C9;display:none;line-height:1.6}
   /* Player bar */
-  #player-bar{position:fixed;bottom:0;left:0;right:0;background:#1e293b;
-              border-top:1px solid #334155;padding:10px 16px;
+  #player-bar{position:fixed;bottom:0;left:0;right:0;background:#1F1F26;
+              border-top:1px solid #33333D;padding:10px 16px;
               display:none;align-items:center;gap:12px;z-index:100}
   #player-info{flex:1;min-width:0}
   #player-title{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #player-pl{font-size:12px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #player-pl{font-size:12px;color:#A9A6AC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .progress-row{display:flex;align-items:center;gap:6px;margin-top:4px}
-  .time{font-size:11px;color:#94a3b8;flex-shrink:0}
-  input[type=range]{flex:1;height:3px;accent-color:#4ade80;cursor:pointer}
-  .ctrl-btn{background:none;border:none;color:#e2e8f0;font-size:22px;cursor:pointer;padding:4px;line-height:1}
-  #play-pause{background:#4ade80;border:none;color:#0f172a;width:38px;height:38px;
+  .time{font-size:11px;color:#A9A6AC;flex-shrink:0}
+  input[type=range]{flex:1;height:3px;accent-color:#E8AEB7;cursor:pointer}
+  .ctrl-btn{background:none;border:none;color:#F5F3F4;font-size:22px;cursor:pointer;padding:4px;line-height:1}
+  #play-pause{background:#E8AEB7;border:none;color:#17171C;width:38px;height:38px;
               border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0;line-height:38px;text-align:center}
 </style>
 </head>
@@ -319,7 +319,7 @@ HTML = r"""<!DOCTYPE html>
 
 <div class="card">
   <h2>Connexion depuis le téléphone</h2>
-  <p style="font-size:13px;color:#94a3b8;margin-bottom:10px">
+  <p style="font-size:13px;color:#A9A6AC;margin-bottom:10px">
     Ouvrez cette adresse sur votre téléphone :<br>
     (ou laissez l'app Android la détecter automatiquement)
   </p>
@@ -424,7 +424,7 @@ async function loadLibrary() {
         <span class="pl-name">📁 ${pl.name} (${pl.tracks.length} titre${pl.tracks.length > 1 ? 's' : ''})</span>
         <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
           <button class="btn-del" data-name="${pl.name}" onclick="event.stopPropagation();askDelete(this)">🗑</button>
-          <span style="color:#94a3b8;font-size:12px">▼</span>
+          <span style="color:#A9A6AC;font-size:12px">▼</span>
         </div>
       </div>
       <div class="pl-tracks">

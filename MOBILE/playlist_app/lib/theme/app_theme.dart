@@ -1,48 +1,64 @@
 import 'package:flutter/material.dart';
 
-const kAccentPurple     = Color(0xFF7c3aed);
-const kAccentBlue       = Color(0xFF0ea5e9);
-const kAccentGreen      = Color(0xFF10b981);
+// ── Identité visuelle ───────────────────────────────────────────────────────
+const kAccentRose    = Color(0xFFE8AEB7); // couleur principale
+const kAccentSilver  = Color(0xFFC0C0C0); // couleur secondaire
+const kAccentMauve   = Color(0xFFC9A9B0); // rose argenté intermédiaire
+const kRoseDeep      = Color(0xFF6E4A52); // rose foncé (dégradés, texte blanc)
+const kOnAccent      = Color(0xFF17171C); // texte sur fond rose ou argent
+
+const kBg            = Color(0xFF17171C);
+const kBg2           = Color(0xFF1F1F26);
+const kText          = Color(0xFFF5F3F4);
+const kMuted         = Color(0xFFA9A6AC);
+
+// Couleurs des services tiers (conservées pour les reconnaître)
 const kAccentSpotify    = Color(0xFF1db954);
 const kAccentSoundCloud = Color(0xFFff5500);
 const kAccentApple      = Color(0xFFfc3c44);
 
 ThemeData darkTheme() => ThemeData(
   brightness: Brightness.dark,
-  scaffoldBackgroundColor: const Color(0xFF1e1e2e),
-  colorScheme: ColorScheme.dark(
-    primary: kAccentPurple,
-    surface: const Color(0xFF2a2a3d),
+  scaffoldBackgroundColor: kBg,
+  colorScheme: const ColorScheme.dark(
+    primary: kAccentRose,
+    onPrimary: kOnAccent,
+    secondary: kAccentSilver,
+    onSecondary: kOnAccent,
+    surface: kBg2,
   ),
-  cardColor: const Color(0xFF2a2a3d),
+  cardColor: kBg2,
   fontFamily: 'Roboto',
   appBarTheme: const AppBarTheme(
-    backgroundColor: Color(0xFF2a2a3d),
-    foregroundColor: Color(0xFFf1f5f9),
+    backgroundColor: kBg2,
+    foregroundColor: kText,
     elevation: 0,
   ),
   textTheme: const TextTheme(
-    bodyMedium: TextStyle(color: Color(0xFFf1f5f9)),
-    bodySmall:  TextStyle(color: Color(0xFF94a3b8)),
+    bodyMedium: TextStyle(color: kText),
+    bodySmall:  TextStyle(color: kMuted),
   ),
 );
 
 ThemeData lightTheme() => ThemeData(
   brightness: Brightness.light,
-  scaffoldBackgroundColor: const Color(0xFFf0f0f8),
-  colorScheme: ColorScheme.light(
-    primary: kAccentPurple,
-    surface: const Color(0xFFdcdcec),
+  scaffoldBackgroundColor: const Color(0xFFF5F3F4),
+  colorScheme: const ColorScheme.light(
+    primary: kAccentRose,
+    onPrimary: kOnAccent,
+    secondary: kAccentSilver,
+    onSecondary: kOnAccent,
+    surface: Color(0xFFE7E3E5),
   ),
-  cardColor: const Color(0xFFdcdcec),
+  cardColor: const Color(0xFFE7E3E5),
   fontFamily: 'Roboto',
   appBarTheme: const AppBarTheme(
-    backgroundColor: Color(0xFFdcdcec),
-    foregroundColor: Color(0xFF1a1a2e),
+    backgroundColor: Color(0xFFE7E3E5),
+    foregroundColor: kBg,
     elevation: 0,
   ),
   textTheme: const TextTheme(
-    bodyMedium: TextStyle(color: Color(0xFF1a1a2e)),
-    bodySmall:  TextStyle(color: Color(0xFF555577)),
+    bodyMedium: TextStyle(color: kBg),
+    bodySmall:  TextStyle(color: Color(0xFF5F5A62)),
   ),
 );
