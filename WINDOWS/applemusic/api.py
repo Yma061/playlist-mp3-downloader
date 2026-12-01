@@ -37,8 +37,16 @@ def wait_for_connection(print_fn=print):
     print_fn("  Connexion rétablie, reprise.")
 
 
-def get_tracks(playlist_url):
-    """Extrait les titres d'une playlist Apple Music publique (sans API key)."""
+def _iso_duration(value):
+    """« PT3M45S » → 225 secondes."""
+    m = re.fullmatch(r"P(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)", value or "")
+    if not m:
+        return None
+    h, mi, se = (float(x) if x else 0 for x in m.groups())
+    return h * 3600 + mi * 60 + se or None
+
+
+def _fetch_page(playlist_url):
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             response = requests.get(playlist_url, headers=_HEADERS, timeout=15)
@@ -47,7 +55,7 @@ def get_tracks(playlist_url):
             if response.status_code == 403:
                 raise RuntimeError("Accès refusé — la playlist est privée ou le lien a expiré.")
             response.raise_for_status()
-            break
+            return response.content  # octets : BeautifulSoup lit l'encodage UTF-8 de la page
         except RuntimeError:
             raise
         except Exception as e:
@@ -55,7 +63,24 @@ def get_tracks(playlist_url):
                 raise RuntimeError(f"Impossible d'accéder à la page Apple Music : {e}")
             time.sleep(2)
 
-    soup = BeautifulSoup(response.text, "html.parser")
+
+def _track_lockups(data):
+    """Parcourt les données de la page et renvoie les lignes de titres de la playlist."""
+    stack = [data]
+    while stack:
+        node = stack.pop()
+        if isinstance(node, dict):
+            if node.get("itemKind") == "trackLockup":
+                return node.get("items") or []
+            stack.extend(node.values())
+        elif isinstance(node, list):
+            stack.extend(reversed(node))
+    return []
+
+
+def get_playlist(playlist_url):
+    """Retourne {"name": str, "tracks": [{title, artists, album, duration}]} (sans clé API)."""
+    soup = BeautifulSoup(_fetch_page(playlist_url), "html.parser")
 
     # Détection d'une page d'erreur Apple Music (playlist privée ou supprimée)
     title_tag = soup.find("title")
@@ -64,46 +89,85 @@ def get_tracks(playlist_url):
     if any(k in page_title for k in unavailable_keywords):
         raise RuntimeError("Playlist introuvable ou privée — vérifiez que la playlist est bien publique.")
 
-    # Méthode 1 — JSON-LD structuré (le plus fiable)
+    playlist_name = None
+    ld = soup.find("script", type="application/ld+json")
+    try:
+        playlist_name = json.loads(ld.string).get("name") if ld else None
+    except Exception:
+        pass
+
+    # Méthode 1 — données du lecteur web (titre, artiste, album et durée)
+    server_data = soup.find("script", id="serialized-server-data")
+    if server_data and server_data.string:
+        try:
+            tracks = []
+            for item in _track_lockups(json.loads(server_data.string)):
+                if not item.get("title"):
+                    continue
+                artists = [l["title"] for l in item.get("subtitleLinks") or [] if l.get("title")]
+                album = next((l["title"] for l in item.get("tertiaryLinks") or [] if l.get("title")), None)
+                tracks.append({
+                    "title": item["title"],
+                    "artists": artists or ([item["artistName"]] if item.get("artistName") else []),
+                    "album": re.sub(r" - (Single|EP)$", "", album) if album else None,
+                    "duration": (item.get("duration") or 0) / 1000 or None,
+                })
+            if tracks:
+                return {"name": playlist_name or "Apple Music", "tracks": tracks}
+        except Exception:
+            pass
+
+    # Méthode 2 — JSON-LD structuré
     for script in soup.find_all("script", type="application/ld+json"):
         try:
             data = json.loads(script.string)
-            if data.get("@type") == "MusicPlaylist":
-                tracks = []
-                for item in data.get("track", []):
-                    name = item.get("name", "")
-                    by_artist = item.get("byArtist", {})
-                    if isinstance(by_artist, list):
-                        artist = by_artist[0].get("name", "") if by_artist else ""
-                    else:
-                        artist = by_artist.get("name", "")
-                    if name:
-                        tracks.append(f"{name} {artist}".strip())
-                if tracks:
-                    return tracks
+            if data.get("@type") != "MusicPlaylist":
+                continue
+            tracks = []
+            for item in data.get("track", []):
+                name = item.get("name", "")
+                by_artist = item.get("byArtist", {})
+                if isinstance(by_artist, list):
+                    artists = [a.get("name", "") for a in by_artist if a.get("name")]
+                else:
+                    artists = [by_artist.get("name")] if by_artist.get("name") else []
+                album = item.get("inAlbum")
+                if name:
+                    tracks.append({
+                        "title": name,
+                        "artists": artists,
+                        "album": album.get("name") if isinstance(album, dict) else None,
+                        "duration": _iso_duration(item.get("duration")),
+                    })
+            if tracks:
+                return {"name": data.get("name") or "Apple Music", "tracks": tracks}
         except Exception:
             continue
 
-    # Méthode 2 — Shoebox (données React embarquées dans le HTML)
+    # Méthode 3 — Shoebox (ancienne version de la page)
     shoebox = soup.find("script", id=re.compile(r"shoebox-media-api-cache"))
     if shoebox and shoebox.string:
         try:
             data = json.loads(shoebox.string)
-            tracks = []
-            for key, value in data.items():
+            tracks, name = [], None
+            for value in data.values():
                 try:
                     obj = json.loads(value) if isinstance(value, str) else value
                     for resource in obj.get("data", []):
-                        if resource.get("type") == "songs":
-                            attrs = resource.get("attributes", {})
-                            name   = attrs.get("name", "")
-                            artist = attrs.get("artistName", "")
-                            if name:
-                                tracks.append(f"{name} {artist}".strip())
+                        attrs = resource.get("attributes", {})
+                        if resource.get("type") == "playlists" and not name:
+                            name = attrs.get("name")
+                        if resource.get("type") == "songs" and attrs.get("name"):
+                            tracks.append({
+                                "title": attrs["name"],
+                                "artists": [attrs["artistName"]] if attrs.get("artistName") else [],
+                                "album": attrs.get("albumName"),
+                                "duration": (attrs.get("durationInMillis") or 0) / 1000 or None,
+                            })
                 except Exception:
                     continue
             if tracks:
-                return tracks
+                return {"name": name or "Apple Music", "tracks": tracks}
         except Exception:
             pass
 
@@ -114,3 +178,9 @@ def get_tracks(playlist_url):
         "  • L'URL n'est pas une playlist (vérifiez le lien)\n"
         "  • Apple Music a modifié la structure de sa page (contactez le développeur)"
     )
+
+
+def get_tracks(playlist_url):
+    """Extrait les titres « Titre Artiste » d'une playlist Apple Music publique (sans API key)."""
+    return [f"{t['title']} {t['artists'][0]}".strip() if t["artists"] else t["title"]
+            for t in get_playlist(playlist_url)["tracks"]]

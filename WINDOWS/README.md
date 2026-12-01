@@ -26,56 +26,43 @@ On first launch, a UAC prompt will appear to allow port 8888 through the firewal
 
 ## Features
 
-### 🎵 Streaming → YouTube
-Import a playlist from your favourite platform directly into your YouTube library.
+### 🔗 Add a playlist from a link
+Paste a public playlist link: the service is detected automatically.
 
-| Platform | API required | Developer account |
-|---|---|---|
-| Deezer | No | No |
-| Spotify | No | No |
-| SoundCloud | No | No |
-| Apple Music | No | No |
+| Service | MP3 files | YouTube playlist | Developer account |
+|---|---|---|---|
+| Spotify | Yes | Yes | No |
+| Deezer | Yes | Yes | No |
+| Apple Music | Yes | Yes | No |
+| SoundCloud | Yes | Yes | No |
+| YouTube | Yes | — | No |
 
-- Built-in Google sign-in — a browser window opens on first launch
-- Automatic resume if the daily API quota is reached
-- Limit: ~66 tracks/day (Google quota of 10,000 units/day)
+- For Spotify, Deezer and Apple Music, each track is searched on YouTube Music and the right version is picked (title, artist, duration; live, karaoke and cover versions are rejected).
+- 192 kbps MP3 with title, artist and album tags, saved to `~/PlaylistManager/<playlist>/`.
+- YouTube playlist: Google sign-in in the browser on the first import, automatic resume if the daily API quota is reached.
 
-### ▶ YouTube → MP3
-Download a full YouTube playlist and convert each video to MP3 (192 kbps).
-- Files saved to `~/PlaylistManager/` and immediately available on mobile
+### 📊 From an Excel file
+Drop an `.xlsx` file: pick the sheet, the column and the first row, then download as MP3 in file order.
 
-### 📊 Excel → MP3
-Download tracks in the order defined in an Excel file.
-- Automatic sheet detection, configurable column and start row
-- `not_found.txt` file generated if some tracks were not found
+### 🎧 Library and player
+All downloaded playlists, with a built-in player (play, next, previous, volume) and playlist deletion.
 
-### 📱 Mobile sync (built-in Wi-Fi server)
-A web server starts automatically on `http://localhost:8888` when the app launches.
-- Click the large **"📱 Télécharger sur mobile"** button to open the web interface
-- Shows your library and the IP address to enter on your phone
-- Delete playlists directly from the web interface
-- The Android app auto-detects the server on the same Wi-Fi
+### 📱 Phone sync (built-in Wi-Fi server)
+- The Android app finds the computer automatically on the same Wi-Fi.
+- The Sync screen shows the computer's address and a QR code that opens the web player on the phone.
+- Desktop commands (downloads, opening folders) are only accepted from the computer itself.
 
 ---
 
 ## Interface
 
-- Light / dark theme
-- FR / EN language toggle
-- Progress bar with estimated time remaining
-- History of recent downloads
-- Open output folder in one click
-- Sound notification when a task completes
+- Playlist Manager visual identity (Inter font, rose and silver)
+- Track-by-track progress: in progress, downloaded, not found, with estimated time left
+- "Retry missing tracks" button and `non_trouves.txt` file
+- Dark / light theme, FR / EN language
+- Recent activity history, sound when a task completes
 
----
-
-## Usage
-
-### YouTube → MP3
-1. Click **YouTube → MP3**
-2. Paste the YouTube playlist URL
-3. Click **Run** — MP3s are saved in `~/PlaylistManager/`
-4. Click **📱 Télécharger sur mobile** to sync to your phone
+Requires Edge's **WebView2** engine, already installed on up-to-date Windows 10 and 11.
 
 ---
 
@@ -83,7 +70,7 @@ A web server starts automatically on `http://localhost:8888` when the app launch
 
 ```bash
 pip install -r requirements.txt
-python interface.py
+python app.py
 ```
 
 ### Build .exe
@@ -96,7 +83,7 @@ pyinstaller PlaylistManager.spec
 
 ## Technologies
 
-Python · Tkinter · yt-dlp · FastAPI · uvicorn · ytmusicapi · Deezer API · Spotify · SoundCloud · Apple Music · YouTube Data API v3 · openpyxl · keyring · PyInstaller
+Python · pywebview (WebView2) · HTML/CSS · yt-dlp · FastAPI · uvicorn · ytmusicapi · Deezer API · Spotify · SoundCloud · Apple Music · YouTube Data API v3 · openpyxl · keyring · PyInstaller
 
 ---
 

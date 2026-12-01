@@ -176,6 +176,8 @@ def track_label(track) -> str:
     """Texte affichable pour un morceau donné en chaîne ou en dict."""
     if isinstance(track, str):
         return track
+    if track.get("query"):
+        return track["query"]
     artists = track.get("artists") or []
     return f"{track['title']} - {artists[0]}" if artists else track["title"]
 
@@ -184,5 +186,7 @@ def find_for_track(track) -> str | None:
     """find_video_id pour un morceau donné en chaîne ou en dict."""
     if isinstance(track, str):
         return find_video_id(track)
+    if track.get("query"):
+        return find_video_id(track["query"])
     return find_video_id(title=track.get("title"), artists=track.get("artists"),
                          duration=track.get("duration"), album=track.get("album"))

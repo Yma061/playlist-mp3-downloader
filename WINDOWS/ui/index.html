@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playlist Manager</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Barre latérale ─────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+      Playlist Manager
+    </div>
+    <button class="nav-item active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="nav.home"></span></button>
+    <button class="nav-item" data-view="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-i18n="nav.add"></span></button>
+    <button class="nav-item" data-view="excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M10 9H8"/></svg><span data-i18n="nav.excel"></span></button>
+    <div class="nav-sep"></div>
+    <button class="nav-item" data-view="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h13M3 18h9"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M21 17.5V9"/></svg><span data-i18n="nav.library"></span></button>
+    <button class="nav-item" data-view="now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="nav.now"></span><span class="eq nav-eq" id="nav-eq"><i></i><i></i><i></i></span></button>
+    <button class="nav-item" data-view="sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span data-i18n="nav.sync"></span></button>
+    <button class="nav-item" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="nav.settings"></span></button>
+    <div class="sidebar-foot">
+      <button class="side-job" id="side-job" hidden>
+        <span class="side-job-top"><span id="side-job-name"></span><span id="side-job-pct"></span></span>
+        <span class="bar"><span id="side-job-bar"></span></span>
+      </button>
+      <div class="sync-status"><span class="dot"></span><span data-i18n="side.server"></span></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+
+    <!-- ── Accueil ──────────────────────────────────────────────────── -->
+    <section class="view active" id="view-home">
+      <p class="kicker" data-i18n="home.kicker"></p>
+      <h1 data-i18n-html="home.title"></h1>
+      <p class="lead" data-i18n="home.lead"></p>
+      <div class="grid-3">
+        <button class="card" data-go="add">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+          <h3 data-i18n="home.c1.t"></h3><p data-i18n="home.c1.d"></p>
+        </button>
+        <button class="card" data-go="excel">
+          <div class="icon silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></div>
+          <h3 data-i18n="home.c2.t"></h3><p data-i18n="home.c2.d"></p>
+        </button>
+        <button class="card" data-go="sync">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
+          <h3 data-i18n="home.c3.t"></h3><p data-i18n="home.c3.d"></p>
+        </button>
+      </div>
+      <div class="section">
+        <h2 data-i18n="home.recent"></h2>
+        <div class="card" style="padding:8px"><div class="list" id="history"></div></div>
+      </div>
+    </section>
+
+    <!-- ── Ajouter une playlist (lien) ──────────────────────────────── -->
+    <section class="view" id="view-add">
+      <p class="kicker" data-i18n="add.kicker"></p>
+      <h1 data-i18n="add.title"></h1>
+      <p class="lead" data-i18n="add.lead"></p>
+
+      <div class="field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="muted"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <input id="link" type="url" spellcheck="false" autocomplete="off" data-i18n-ph="add.ph">
+        <button class="btn btn-ghost btn-sm" id="paste" data-i18n="add.paste"></button>
+      </div>
+      <div class="detected" id="detected"></div>
+
+      <div id="dest-wrap" hidden>
+        <span class="label" data-i18n="add.dest"></span>
+        <div class="segmented" id="dest">
+          <button data-dest="mp3" class="on" data-i18n="add.dest.mp3"></button>
+          <button data-dest="youtube" data-i18n="add.dest.yt"></button>
+        </div>
+        <span class="label" data-i18n="add.name"></span>
+        <input class="text-input" id="pl-name" data-i18n-ph="add.name.ph" style="max-width:420px">
+        <div style="display:flex;gap:12px;align-items:center;margin-top:24px">
+          <button class="btn btn-primary" id="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-i18n="add.start"></span></button>
+          <button class="btn btn-ghost btn-sm" data-help="link" data-i18n="add.help"></button>
+        </div>
+      </div>
+
+      <div class="job card" id="job" hidden>
+        <div class="job-head">
+          <div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div class="grow"><div class="title" id="job-title" style="font-weight:700"></div><div class="sub muted" id="job-sub" style="font-size:13px"></div></div>
+          <div style="display:flex;gap:8px;flex:none">
+            <button class="btn btn-ghost btn-sm" id="job-retry" data-i18n="job.retry" hidden></button>
+            <button class="btn btn-ghost btn-sm" id="job-open" hidden></button>
+            <button class="btn btn-danger btn-sm" id="stop" data-i18n="job.stop"></button>
+          </div>
+        </div>
+        <div class="bar"><span id="job-bar"></span></div>
+        <div class="job-stats" id="job-stats"></div>
+        <div class="notice" id="job-msg" hidden style="margin-bottom:14px"></div>
+        <div class="list" id="job-tracks" style="max-height:340px;overflow:auto"></div>
+        <details class="log"><summary data-i18n="job.log"></summary><pre id="job-log"></pre></details>
+      </div>
+    </section>
+
+    <!-- ── Excel ────────────────────────────────────────────────────── -->
+    <section class="view" id="view-excel">
+      <p class="kicker" data-i18n="xl.kicker"></p>
+      <h1 data-i18n="xl.title"></h1>
+      <p class="lead" data-i18n="xl.lead"></p>
+      <input type="file" id="xl-file" accept=".xlsx,.xlsm" hidden>
+      <div class="drop" id="drop" tabindex="0" role="button">
+        <div class="icon silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0-12 5 5m-5-5L7 8M4 21h16"/></svg></div>
+        <strong id="drop-title" data-i18n="xl.drop"></strong>
+        <span class="muted" style="font-size:14px" id="drop-sub" data-i18n="xl.drop.sub"></span>
+      </div>
+      <div class="grid-3" style="margin-top:8px">
+        <div><span class="label" data-i18n="xl.sheet"></span><select class="text-input" id="xl-sheet" disabled></select></div>
+        <div><span class="label" data-i18n="xl.col"></span><input class="text-input" id="xl-col" value="E" maxlength="3"></div>
+        <div><span class="label" data-i18n="xl.row"></span><input class="text-input" id="xl-row" value="7" inputmode="numeric"></div>
+      </div>
+      <span class="label" data-i18n="add.name"></span>
+      <input class="text-input" id="xl-name" data-i18n-ph="xl.name.ph" style="max-width:420px">
+      <div style="margin-top:24px"><button class="btn btn-primary" id="xl-start" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-i18n="xl.start"></span></button></div>
+    </section>
+
+    <!-- ── Bibliothèque ─────────────────────────────────────────────── -->
+    <!-- ── En lecture ───────────────────────────────────────────────── -->
+    <section class="view view-now" id="view-now">
+      <div class="now-backdrop" data-backdrop></div>
+      <div class="empty-now" id="now-empty">
+        <div class="cover big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h1 data-i18n="now.empty"></h1>
+        <p class="lead" data-i18n="now.emptySub"></p>
+        <button class="btn btn-primary" data-go="library" data-i18n="now.openLib"></button>
+      </div>
+      <div class="now-grid" id="now-full" hidden>
+        <div class="now-main">
+          <div class="art" data-art data-big></div>
+          <p class="kicker" data-np="from"></p>
+          <h1 class="now-title" data-np="title"></h1>
+          <div class="now-artist" data-np="artist"></div>
+          <div class="seek big"><span data-np="cur">0:00</span><input type="range" data-seek min="0" max="1000" value="0"><span data-np="dur">0:00</span></div>
+          <div class="now-controls">
+            <button class="icon-btn toggle" data-act="shuffle" data-i18n-title="now.shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+            <button class="icon-btn lg" data-act="prev" data-i18n-title="now.prev"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM9.5 12 19 5v14z"/></svg></button>
+            <button class="icon-btn play xl" data-act="play" data-i18n-title="now.play"><svg viewBox="0 0 24 24" fill="currentColor" data-play-ico><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="icon-btn lg" data-act="next" data-i18n-title="now.next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM14.5 12 5 19V5z"/></svg></button>
+            <button class="icon-btn toggle" data-act="repeat" data-i18n-title="now.repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-repeat-ico><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+          </div>
+          <p class="shortcuts" data-i18n="now.keys"></p>
+        </div>
+        <div class="card queue-card">
+          <div class="queue-head"><h2 data-i18n="now.queue"></h2><span class="pill" id="queue-count"></span></div>
+          <div class="list" id="queue"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-library">
+      <p class="kicker" data-i18n="lib.kicker"></p>
+      <h1 data-i18n="lib.title"></h1>
+      <p class="lead" id="lib-lead"></p>
+      <div class="field lib-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="muted"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="lib-q" type="search" spellcheck="false" autocomplete="off" data-i18n-ph="lib.search">
+      </div>
+      <div class="lib">
+        <div class="pl-list" id="pl-list"></div>
+        <div id="pl-detail"></div>
+      </div>
+    </section>
+
+    <!-- ── Synchro téléphone ────────────────────────────────────────── -->
+    <section class="view" id="view-sync">
+      <p class="kicker" data-i18n="sync.kicker"></p>
+      <h1 data-i18n="sync.title"></h1>
+      <p class="lead" data-i18n="sync.lead"></p>
+      <div class="sync-grid">
+        <div class="card">
+          <span class="pill rose"><span class="dot"></span><span data-i18n="sync.ready"></span></span>
+          <div style="display:flex;gap:26px;align-items:center;margin-top:18px;flex-wrap:wrap">
+            <img class="qr" src="/api/qr.svg" alt="QR code">
+            <div>
+              <div class="muted" style="font-size:13px" data-i18n="sync.addr"></div>
+              <div class="addr" id="addr">…</div>
+              <button class="btn btn-ghost btn-sm" id="copy-addr" style="margin-top:12px" data-i18n="sync.copy"></button>
+              <p class="muted" style="font-size:13px;max-width:240px;margin:14px 0 0" data-i18n="sync.qr"></p>
+            </div>
+          </div>
+          <ol class="steps">
+            <li data-i18n="sync.s1"></li><li data-i18n="sync.s2"></li><li data-i18n="sync.s3"></li>
+          </ol>
+        </div>
+        <div class="sync-visual" role="img" aria-label="PC → Wi-Fi → téléphone">
+          <svg viewBox="0 0 480 394" fill="none">
+            <path class="sv-path" d="M150 196 C 190 196, 200 150, 240 150 C 280 150, 290 196, 330 196"/>
+            <path class="sv-flow" d="M150 196 C 190 196, 200 150, 240 150 C 280 150, 290 196, 330 196"/>
+            <g transform="translate(30 120)">
+              <rect width="128" height="88" rx="10" fill="#272730" stroke="#C0C0C0" stroke-opacity=".5" stroke-width="2"/>
+              <rect x="10" y="10" width="108" height="68" rx="5" fill="#1B1B21"/>
+              <rect x="20" y="22" width="40" height="5" rx="2.5" fill="#C0C0C0" opacity=".6"/>
+              <rect x="20" y="36" width="88" height="5" rx="2.5" fill="#E8AEB7" opacity=".85"/>
+              <rect x="20" y="48" width="70" height="5" rx="2.5" fill="#C0C0C0" opacity=".35"/>
+              <path d="M44 88 L 40 104 H 88 L 84 88" fill="#272730" stroke="#C0C0C0" stroke-opacity=".5" stroke-width="2"/>
+              <text class="sv-label" x="64" y="134" text-anchor="middle" data-i18n="sync.pc"></text>
+            </g>
+            <g transform="translate(240 150)">
+              <circle r="38" fill="#1F1F26" stroke="#C0C0C0" stroke-opacity=".2"/>
+              <path class="wifi-arc a3" d="M-22 -2 A 31 31 0 0 1 22 -2"/>
+              <path class="wifi-arc a2" d="M-14 6 A 20 20 0 0 1 14 6"/>
+              <path class="wifi-arc" d="M-6 14 A 8.5 8.5 0 0 1 6 14"/>
+              <circle cx="0" cy="20" r="3.2" fill="#E8AEB7"/>
+            </g>
+            <g transform="translate(330 92)">
+              <rect width="118" height="214" rx="20" fill="#272730" stroke="#C0C0C0" stroke-opacity=".5" stroke-width="2"/>
+              <rect x="9" y="12" width="100" height="190" rx="13" fill="#1B1B21"/>
+              <rect x="20" y="36" width="44" height="6" rx="3" fill="#F5F3F4" opacity=".85"/>
+              <rect x="20" y="66" width="78" height="22" rx="6" fill="#272730"/>
+              <rect x="20" y="94" width="78" height="22" rx="6" fill="#272730"/>
+              <rect x="20" y="122" width="78" height="22" rx="6" fill="#272730"/>
+              <circle cx="59" cy="186" r="8" fill="#E8AEB7"/>
+              <path d="M57 182.5 v7 l5.5 -3.5 z" fill="#17171C"/>
+              <text class="sv-label" x="59" y="244" text-anchor="middle" data-i18n="sync.phone"></text>
+            </g>
+            <circle class="sv-packet" r="4.5"><animateMotion dur="3.2s" repeatCount="indefinite" path="M150 196 C 190 196, 200 150, 240 150 C 280 150, 290 196, 330 196"/></circle>
+            <circle class="sv-packet" r="3" opacity=".6"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M150 196 C 190 196, 200 150, 240 150 C 280 150, 290 196, 330 196"/></circle>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Paramètres ───────────────────────────────────────────────── -->
+    <section class="view" id="view-settings">
+      <p class="kicker" data-i18n="set.kicker"></p>
+      <h1 data-i18n="set.title"></h1>
+      <div class="card" style="max-width:720px;margin-top:24px;padding:8px 24px">
+        <div class="setting">
+          <div><div style="font-weight:600" data-i18n="set.lang"></div><div class="sub" data-i18n="set.lang.sub"></div></div>
+          <div class="segmented" id="lang-switch"><button data-lang="fr">Français</button><button data-lang="en">English</button></div>
+        </div>
+        <div class="setting">
+          <div><div style="font-weight:600" data-i18n="set.theme"></div><div class="sub" data-i18n="set.theme.sub"></div></div>
+          <div class="segmented" id="theme-switch"><button data-theme="dark" data-i18n="set.dark"></button><button data-theme="light" data-i18n="set.light"></button></div>
+        </div>
+        <div class="setting">
+          <div><div style="font-weight:600" data-i18n="set.folder"></div><div class="sub selectable" id="music-dir">…</div></div>
+          <button class="btn btn-ghost btn-sm" id="open-music" data-i18n="set.open"></button>
+        </div>
+        <div class="setting">
+          <div><div style="font-weight:600" data-i18n="set.yt"></div><div class="sub" id="yt-status" data-i18n="set.yt.sub"></div></div>
+          <button class="btn btn-ghost btn-sm" id="yt-login" data-i18n="set.yt.btn"></button>
+        </div>
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:28px;max-width:720px" data-i18n="set.legal"></p>
+    </section>
+  </main>
+
+  <!-- ── Lecteur ────────────────────────────────────────────────────── -->
+  <footer class="player hidden" id="player">
+    <button class="now" id="open-now" data-i18n-title="now.open">
+      <div class="cover" data-art></div>
+      <div style="min-width:0;text-align:left"><div class="title" data-np="title"></div><div class="sub" data-np="artist"></div></div>
+    </button>
+    <div class="controls">
+      <div class="btns">
+        <button class="icon-btn toggle" data-act="shuffle" data-i18n-title="now.shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+        <button class="icon-btn" data-act="prev" data-i18n-title="now.prev"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM9.5 12 19 5v14z"/></svg></button>
+        <button class="icon-btn play" data-act="play" data-i18n-title="now.play"><svg viewBox="0 0 24 24" fill="currentColor" data-play-ico><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="icon-btn" data-act="next" data-i18n-title="now.next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM14.5 12 5 19V5z"/></svg></button>
+        <button class="icon-btn toggle" data-act="repeat" data-i18n-title="now.repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-repeat-ico><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+      </div>
+      <div class="seek"><span data-np="cur">0:00</span><input type="range" data-seek min="0" max="1000" value="0"><span data-np="dur">0:00</span></div>
+    </div>
+    <div class="vol">
+      <button class="icon-btn" data-act="mute" data-i18n-title="now.mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-vol-ico><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+      <input type="range" data-vol min="0" max="100" value="80">
+      <button class="icon-btn" id="expand-now" data-i18n-title="now.open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-back" id="modal"><div class="modal">
+  <h2 data-i18n="help.title"></h2>
+  <ol><li data-i18n-html="help.s1"></li><li data-i18n-html="help.s2"></li><li data-i18n-html="help.s3"></li></ol>
+  <button class="btn btn-primary" id="modal-close" data-i18n="help.ok"></button>
+</div></div>
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="metadata"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@ client_secret.json
 token.json
 token_*.json
 progression_*.json
+history.json
 
 # ── Dossiers générés ──────────────────────────────────────────────────────────
 __pycache__/

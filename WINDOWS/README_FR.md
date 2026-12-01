@@ -24,56 +24,43 @@ Au premier lancement, une invite UAC apparaît pour autoriser le port 8888 dans 
 
 ## Fonctionnalités
 
-### 🎵 Streaming → YouTube
-Importe une playlist depuis ta plateforme préférée dans ta bibliothèque YouTube.
+### 🔗 Ajouter une playlist depuis un lien
+Colle le lien d'une playlist publique : le service est reconnu automatiquement.
 
-| Plateforme | API requise | Compte développeur |
-|---|---|---|
-| Deezer | Non | Non |
-| Spotify | Non | Non |
-| SoundCloud | Non | Non |
-| Apple Music | Non | Non |
+| Service | Fichiers MP3 | Playlist YouTube | Compte développeur |
+|---|---|---|---|
+| Spotify | Oui | Oui | Non |
+| Deezer | Oui | Oui | Non |
+| Apple Music | Oui | Oui | Non |
+| SoundCloud | Oui | Oui | Non |
+| YouTube | Oui | — | Non |
 
-- Connexion Google intégrée — une fenêtre s'ouvre dans le navigateur au premier lancement
-- Reprise automatique si la limite quotidienne de l'API est atteinte
-- Limite : ~66 titres/jour (quota Google de 10 000 unités/jour)
+- Pour Spotify, Deezer et Apple Music, chaque titre est recherché sur YouTube Music et la bonne version est choisie (titre, artiste, durée ; les versions live, karaoké ou reprises sont écartées).
+- MP3 en 192 kbps avec titre, artiste et album dans les tags, rangés dans `~/PlaylistManager/<playlist>/`.
+- Playlist YouTube : connexion Google dans le navigateur au premier import, reprise automatique si la limite quotidienne de l'API est atteinte.
 
-### ▶ YouTube → MP3
-Télécharge une playlist YouTube complète et convertit chaque vidéo en MP3 (192 kbps).
-- Fichiers sauvegardés dans `~/PlaylistManager/`, immédiatement disponibles sur mobile
+### 📊 Depuis un fichier Excel
+Glisse un fichier `.xlsx` : choix de la feuille, de la colonne et de la première ligne, puis téléchargement en MP3 dans l'ordre du fichier.
 
-### 📊 Excel → MP3
-Télécharge des musiques dans l'ordre défini dans un fichier Excel.
-- Détection automatique des feuilles, choix de la colonne et de la première ligne de données
-- Fichier `non_trouves.txt` généré si des titres n'ont pas été trouvés
+### 🎧 Bibliothèque et lecteur
+Toutes les playlists téléchargées, avec un lecteur intégré (lecture, suivant, précédent, volume) et la suppression d'une playlist.
 
-### 📱 Synchronisation mobile (serveur Wi-Fi intégré)
-Un serveur web démarre automatiquement sur `http://localhost:8888` au lancement de l'app.
-- Clique sur le grand bouton **"📱 Télécharger sur mobile"** pour ouvrir l'interface web
-- Affiche ta bibliothèque et l'adresse IP à entrer sur le téléphone
-- Supprime des playlists directement depuis l'interface web
-- L'app Android détecte automatiquement le serveur sur le même Wi-Fi
+### 📱 Synchro téléphone (serveur Wi-Fi intégré)
+- L'app Android détecte l'ordinateur automatiquement sur le même Wi-Fi.
+- L'écran Synchro affiche l'adresse de l'ordinateur et un QR code qui ouvre le lecteur web sur le téléphone.
+- Les commandes de l'app de bureau (téléchargements, ouverture de dossiers) ne sont accessibles que depuis l'ordinateur lui-même.
 
 ---
 
 ## Interface
 
-- Thème clair / sombre
-- Langue FR / EN
-- Barre de progression avec estimation du temps restant
-- Historique des derniers téléchargements
-- Ouverture du dossier de sortie en un clic
-- Notification sonore à la fin de chaque traitement
+- Design de l'identité Playlist Manager (police Inter, rose et argent)
+- Suivi titre par titre : en cours, téléchargé, introuvable, avec temps restant estimé
+- Bouton « Réessayer les titres manquants » et fichier `non_trouves.txt`
+- Thème sombre / clair, langue FR / EN
+- Historique des dernières activités, son de fin de traitement
 
----
-
-## Utilisation
-
-### YouTube → MP3
-1. Clique sur **YouTube → MP3**
-2. Colle l'URL de la playlist YouTube
-3. Clique sur **Lancer** — les MP3 sont sauvegardés dans `~/PlaylistManager/`
-4. Clique sur **📱 Télécharger sur mobile** pour synchroniser avec ton téléphone
+Nécessite le moteur **WebView2** d'Edge, déjà présent sur Windows 10 et 11 à jour.
 
 ---
 
@@ -81,7 +68,7 @@ Un serveur web démarre automatiquement sur `http://localhost:8888` au lancement
 
 ```bash
 pip install -r requirements.txt
-python interface.py
+python app.py
 ```
 
 ### Build .exe
@@ -94,4 +81,4 @@ pyinstaller PlaylistManager.spec
 
 ## Technologies
 
-Python · Tkinter · yt-dlp · FastAPI · uvicorn · ytmusicapi · Deezer API · Spotify · SoundCloud · Apple Music · YouTube Data API v3 · openpyxl · keyring · PyInstaller
+Python · pywebview (WebView2) · HTML/CSS · yt-dlp · FastAPI · uvicorn · ytmusicapi · Deezer API · Spotify · SoundCloud · Apple Music · YouTube Data API v3 · openpyxl · keyring · PyInstaller

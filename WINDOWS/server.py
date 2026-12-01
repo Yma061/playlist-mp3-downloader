@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import yt_dlp
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from pydantic import BaseModel
@@ -60,16 +60,49 @@ app.add_middleware(
 
 # ── API bibliothèque ──────────────────────────────────────────────────────────
 
+def _inside_music_dir(*parts: str) -> Path:
+    """Chemin dans MUSIC_DIR, en refusant « .. » et les chemins absolus
+    (ces routes sont accessibles depuis tout le réseau Wi-Fi)."""
+    root = MUSIC_DIR.resolve()
+    path = root.joinpath(*parts).resolve()
+    if path == root or root not in path.parents:
+        raise HTTPException(status_code=404, detail="Introuvable")
+    return path
+
+
+_meta_cache: dict[tuple, dict] = {}
+
+
+def _track_meta(f: Path, stat) -> dict:
+    """Tags du MP3 (titre, artiste, album, durée, pochette), mis en cache."""
+    key = (str(f), stat.st_mtime, stat.st_size)
+    if key not in _meta_cache:
+        meta = {"title": None, "artist": None, "album": None, "duration": None, "cover": False}
+        try:
+            from mutagen.mp3 import MP3
+            audio = MP3(str(f))
+            meta["duration"] = round(audio.info.length, 1)
+            tags = audio.tags or {}
+            text = lambda k: str(tags[k].text[0]) if k in tags and tags[k].text else None  # noqa: E731
+            meta.update(title=text("TIT2"), artist=text("TPE1"), album=text("TALB"),
+                        cover=any(k.startswith("APIC") for k in tags.keys()))
+        except Exception:
+            pass
+        _meta_cache[key] = meta
+    return _meta_cache[key]
+
+
 @app.get("/api/library")
 def get_library():
     playlists = []
     for pl_dir in sorted(MUSIC_DIR.iterdir()):
         if not pl_dir.is_dir():
             continue
-        tracks = [
-            {"name": f.stem, "file": f.name, "size": f.stat().st_size}
-            for f in sorted(pl_dir.glob("*.mp3"))
-        ]
+        tracks = []
+        for f in sorted(pl_dir.glob("*.mp3")):
+            stat = f.stat()
+            tracks.append({"name": f.stem, "file": f.name, "size": stat.st_size,
+                           **_track_meta(f, stat)})
         if tracks:
             playlists.append({"name": pl_dir.name, "tracks": tracks})
     return playlists
@@ -77,17 +110,30 @@ def get_library():
 
 @app.get("/music/{playlist}/{filename}")
 def serve_track(playlist: str, filename: str):
-    path = MUSIC_DIR / playlist / filename
-    if not path.exists():
+    path = _inside_music_dir(playlist, filename)
+    if not path.is_file():
         raise HTTPException(status_code=404, detail="Not found")
     return FileResponse(str(path), media_type="audio/mpeg",
                         headers={"Accept-Ranges": "bytes"})
 
 
+@app.get("/api/cover/{playlist}/{filename}")
+def track_cover(playlist: str, filename: str):
+    """Pochette intégrée au MP3 (ajoutée au téléchargement)."""
+    path = _inside_music_dir(playlist, filename)
+    try:
+        from mutagen.id3 import ID3
+        apic = next(f for k, f in ID3(str(path)).items() if k.startswith("APIC"))
+    except Exception:
+        raise HTTPException(status_code=404, detail="Pas de pochette")
+    return Response(content=apic.data, media_type=apic.mime or "image/jpeg",
+                    headers={"Cache-Control": "max-age=86400"})
+
+
 @app.delete("/api/library/{playlist_name}")
 def delete_playlist(playlist_name: str):
-    path = MUSIC_DIR / playlist_name
-    if not path.exists() or not path.is_dir():
+    path = _inside_music_dir(playlist_name)
+    if not path.is_dir():
         raise HTTPException(status_code=404, detail="Playlist introuvable")
     shutil.rmtree(path)
     return {"deleted": playlist_name}
@@ -263,7 +309,7 @@ HTML = r"""<!DOCTYPE html>
   body{font-family:system-ui,sans-serif;background:#17171C;color:#F5F3F4;min-height:100vh;padding:24px;padding-bottom:100px}
   h1{font-size:1.5rem;font-weight:700;margin-bottom:24px;color:#E8AEB7}
   .card{background:#1F1F26;border-radius:12px;padding:20px;margin-bottom:20px}
-  .card h2{font-size:1rem;font-weight:600;margin-bottom:12px;color:#A7A9AC}
+  .card h2{font-size:1rem;font-weight:600;margin-bottom:12px;color:#A9A6AC}
   input[type=url],input[type=text]{width:100%;padding:10px 14px;border-radius:8px;
     border:1px solid #33333D;background:#17171C;color:#F5F3F4;font-size:14px;outline:none}
   input[type=url]:focus,input[type=text]:focus{border-color:#E8AEB7}
@@ -278,14 +324,14 @@ HTML = r"""<!DOCTYPE html>
   .progress-box{margin-top:14px;padding:12px;background:#17171C;border-radius:8px;display:none}
   .bar-bg{background:#33333D;border-radius:4px;height:8px;margin:8px 0}
   .bar{background:#E8AEB7;height:8px;border-radius:4px;transition:width .3s}
-  .status{font-size:13px;color:#A7A9AC;margin-top:4px}
+  .status{font-size:13px;color:#A9A6AC;margin-top:4px}
   .playlist{margin-bottom:10px;background:#17171C;border-radius:8px;overflow:hidden}
   .pl-header{display:flex;align-items:center;justify-content:space-between;
              padding:12px;cursor:pointer;user-select:none}
   .pl-header:hover{background:#23232B}
   .pl-name{font-weight:600;color:#E8AEB7;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pl-tracks{display:none}
-  .track{font-size:13px;color:#A7A9AC;padding:10px 12px 10px 20px;cursor:pointer;
+  .track{font-size:13px;color:#A9A6AC;padding:10px 12px 10px 20px;cursor:pointer;
          border-top:1px solid #1F1F26;display:flex;align-items:center;gap:10px}
   .track:hover{background:#1F1F26;color:#F5F3F4}
   .track.active{color:#E8AEB7;background:#2A2026}
@@ -301,9 +347,9 @@ HTML = r"""<!DOCTYPE html>
               display:none;align-items:center;gap:12px;z-index:100}
   #player-info{flex:1;min-width:0}
   #player-title{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #player-pl{font-size:12px;color:#A7A9AC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #player-pl{font-size:12px;color:#A9A6AC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .progress-row{display:flex;align-items:center;gap:6px;margin-top:4px}
-  .time{font-size:11px;color:#A7A9AC;flex-shrink:0}
+  .time{font-size:11px;color:#A9A6AC;flex-shrink:0}
   input[type=range]{flex:1;height:3px;accent-color:#E8AEB7;cursor:pointer}
   .ctrl-btn{background:none;border:none;color:#F5F3F4;font-size:22px;cursor:pointer;padding:4px;line-height:1}
   #play-pause{background:#E8AEB7;border:none;color:#17171C;width:38px;height:38px;
@@ -319,7 +365,7 @@ HTML = r"""<!DOCTYPE html>
 
 <div class="card">
   <h2>Connexion depuis le téléphone</h2>
-  <p style="font-size:13px;color:#A7A9AC;margin-bottom:10px">
+  <p style="font-size:13px;color:#A9A6AC;margin-bottom:10px">
     Ouvrez cette adresse sur votre téléphone :<br>
     (ou laissez l'app Android la détecter automatiquement)
   </p>
@@ -424,7 +470,7 @@ async function loadLibrary() {
         <span class="pl-name">📁 ${pl.name} (${pl.tracks.length} titre${pl.tracks.length > 1 ? 's' : ''})</span>
         <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
           <button class="btn-del" data-name="${pl.name}" onclick="event.stopPropagation();askDelete(this)">🗑</button>
-          <span style="color:#A7A9AC;font-size:12px">▼</span>
+          <span style="color:#A9A6AC;font-size:12px">▼</span>
         </div>
       </div>
       <div class="pl-tracks">
@@ -513,6 +559,141 @@ setInterval(loadLibrary, 10000);
 @app.get("/", response_class=HTMLResponse)
 def web_ui():
     return HTML
+
+
+# ── Application de bureau (fenêtre pywebview) ─────────────────────────────────
+
+import jobs  # noqa: E402
+
+
+def _local_only(request: Request):
+    """Le serveur écoute tout le Wi-Fi (pour le téléphone) : les commandes de
+    l'app de bureau ne sont acceptées que depuis cet ordinateur."""
+    if not request.client or request.client.host not in ("127.0.0.1", "::1"):
+        raise HTTPException(status_code=403, detail="Réservé à l'application de bureau.")
+
+
+_desktop = [Depends(_local_only)]
+
+
+@app.get("/api/history", dependencies=_desktop)
+def get_history():
+    return jobs.load_history()
+
+
+@app.get("/api/qr.svg")
+def sync_qr():
+    """QR code de l'adresse du serveur : ouvre le lecteur web sur le téléphone."""
+    import io
+    import segno
+    buf = io.BytesIO()
+    segno.make(f"http://{get_local_ip()}:{PORT}", error="m").save(
+        buf, kind="svg", scale=6, border=2, dark="#17171C", light="#F5F3F4")
+    return Response(content=buf.getvalue(), media_type="image/svg+xml")
+
+
+@app.get("/api/info", dependencies=_desktop)
+def get_info():
+    return {"ip": get_local_ip(), "port": PORT, "music_dir": str(MUSIC_DIR)}
+
+
+class JobRequest(BaseModel):
+    url: str
+    dest: str = "mp3"
+    name: str = ""
+
+
+def _job_or_404(job_id: str) -> "jobs.Job":
+    job = jobs.get_job(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Tâche inconnue.")
+    return job
+
+
+def _start(fn, *args):
+    try:
+        return fn(*args).to_dict()
+    except jobs.Busy as e:
+        raise HTTPException(status_code=409, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.post("/api/jobs", dependencies=_desktop)
+def create_job(req: JobRequest):
+    return _start(jobs.start_link_job, req.url.strip(), req.dest, req.name)
+
+
+@app.post("/api/excel/sheets", dependencies=_desktop)
+async def excel_sheets(request: Request):
+    from sources import excel_sheets as read_sheets
+    try:
+        return read_sheets(await request.body())
+    except Exception:
+        raise HTTPException(status_code=400, detail="Fichier Excel illisible (.xlsx attendu).")
+
+
+@app.post("/api/jobs/excel", dependencies=_desktop)
+async def create_excel_job(request: Request, sheet: str, column: str = "E",
+                           first_row: int = 7, name: str = ""):
+    return _start(jobs.start_excel_job, await request.body(), sheet, column, first_row, name)
+
+
+@app.get("/api/jobs/current", dependencies=_desktop)
+def current_job():
+    job = jobs.current_job()
+    return job.to_dict() if job else None
+
+
+@app.get("/api/jobs/{job_id}", dependencies=_desktop)
+def job_state(job_id: str):
+    return _job_or_404(job_id).to_dict()
+
+
+@app.post("/api/jobs/{job_id}/stop", dependencies=_desktop)
+def stop_job(job_id: str):
+    _job_or_404(job_id).stop()
+    return {"ok": True}
+
+
+@app.post("/api/jobs/{job_id}/retry", dependencies=_desktop)
+def retry_job(job_id: str):
+    return _start(jobs.retry_failed, job_id)
+
+
+@app.get("/api/youtube/status", dependencies=_desktop)
+def youtube_status():
+    return {"connected": jobs.youtube_connected()}
+
+
+@app.post("/api/youtube/login", dependencies=_desktop)
+def youtube_login():
+    import threading
+    threading.Thread(target=jobs.youtube_login, daemon=True).start()
+    return {"ok": True}
+
+
+class OpenRequest(BaseModel):
+    target: str = ""
+
+
+@app.post("/api/open", dependencies=_desktop)
+def open_target(req: OpenRequest):
+    """Ouvre le dossier de musique, une playlist ou la playlist YouTube créée."""
+    import os
+    import webbrowser
+    if req.target.startswith("https://www.youtube.com/"):
+        webbrowser.open(req.target)
+        return {"ok": True}
+    path = (MUSIC_DIR / req.target).resolve() if req.target else MUSIC_DIR
+    if MUSIC_DIR.resolve() not in (path, *path.parents) or not path.exists():
+        raise HTTPException(status_code=404, detail="Dossier introuvable.")
+    os.startfile(str(path))
+    return {"ok": True}
+
+
+from fastapi.staticfiles import StaticFiles  # noqa: E402
+app.mount("/app", StaticFiles(directory=str(_BASE_DIR / "ui"), html=True), name="desktop-ui")
 
 
 # ── mDNS ─────────────────────────────────────────────────────────────────────
