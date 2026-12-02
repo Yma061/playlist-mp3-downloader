@@ -31,11 +31,11 @@ const I18N = {
     "add.found": "{svc} détecté",
     "job.stop": "Arrêter", "job.log": "Journal détaillé", "job.retry": "Réessayer les titres manquants",
     "job.openFolder": "Ouvrir le dossier", "job.reading": "Lecture de la playlist…",
-    "job.lessMin": "moins d’une minute", "job.mins": "{n} min",
+    "job.lessMin": "moins d’une minute restante", "job.mins": "environ {n} min restantes",
     "job.st.done": "Terminé :", "job.st.stopped": "Arrêté :", "job.st.error": "Erreur :",
     "job.st.running": "", "job.st.preparing": "",
     "xl.name.ph": "Obligatoire : nom du dossier créé",
-    "job.stats": "{done} / {total} titres · {fail} introuvable(s) · environ {eta} restante(s)",
+    "job.stats": "{done} / {total} titres · {fail} introuvable(s) · {eta}",
     "job.doneStats": "{done} titres téléchargés · {fail} introuvable(s)",
     "job.sub": "{svc} → fichiers MP3", "job.finished": "Terminé !",
     "xl.kicker": "Depuis Excel", "xl.title": "Téléchargez une liste depuis Excel",
@@ -97,11 +97,11 @@ const I18N = {
     "add.found": "{svc} detected",
     "job.stop": "Stop", "job.log": "Detailed log", "job.retry": "Retry missing tracks",
     "job.openFolder": "Open folder", "job.reading": "Reading the playlist…",
-    "job.lessMin": "less than a minute", "job.mins": "{n} min",
+    "job.lessMin": "less than a minute left", "job.mins": "about {n} min left",
     "job.st.done": "Done:", "job.st.stopped": "Stopped:", "job.st.error": "Error:",
     "job.st.running": "", "job.st.preparing": "",
     "xl.name.ph": "Required: name of the folder created",
-    "job.stats": "{done} / {total} tracks · {fail} not found · about {eta} left",
+    "job.stats": "{done} / {total} tracks · {fail} not found · {eta}",
     "job.doneStats": "{done} tracks downloaded · {fail} not found",
     "job.sub": "{svc} → MP3 files", "job.finished": "Done!",
     "xl.kicker": "From Excel", "xl.title": "Download a list from Excel",
@@ -692,12 +692,19 @@ api("/api/jobs/current").then(j => {
   if (j) { job = j; jobView = j.service === "excel" ? "excel" : "add"; renderJob(); poll(); }
 }).catch(() => {});
 
-// Ouverture directe d'un écran : app/?view=library (pratique pour les tests).
+// Paramètres d'URL pour les tests et les captures d'écran :
+//   ?view=library  écran ouvert          ?pl=Nom      playlist affichée dans la bibliothèque
+//   ?play=Nom      lance une playlist    ?t=72        position de lecture (secondes)
+//   ?focus=job     fait défiler jusqu'au suivi de la tâche en cours
 const params = new URLSearchParams(location.search);
+if (params.get("pl")) current = params.get("pl");
 if (params.get("view")) go(params.get("view"));
 if (params.get("link")) { $("#link").value = params.get("link"); detect(); }
-// Lance la première playlist (utile pour tester l’écran En lecture).
 if (params.get("play")) setTimeout(() => {
   const pl = library.find(p => p.name === params.get("play")) || library[0];
-  if (pl) { playFrom(pl, 0); go("now"); }
+  if (!pl) return;
+  playFrom(pl, 0);
+  if (params.get("t")) audio.addEventListener("loadedmetadata", () => { audio.currentTime = +params.get("t"); }, { once: true });
+  go(params.get("view") || "now");
 }, 1500);
+if (params.get("focus") === "job") setTimeout(() => $("#job").scrollIntoView({ block: "start" }), 1800);

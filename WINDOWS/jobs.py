@@ -8,6 +8,7 @@ Chaque playlist est téléchargée en MP3 dans ~/Rosewax/<playlist>/.
 """
 import datetime
 import json
+import os
 import random
 import re
 import socket
@@ -23,7 +24,12 @@ OLD_MUSIC_DIR = Path.home() / "PlaylistManager"  # nom de l'app avant Rosewax
 
 
 def _music_dir() -> Path:
-    """~/Rosewax ; au premier lancement, l'ancien dossier ~/PlaylistManager y est déplacé."""
+    """~/Rosewax ; au premier lancement, l'ancien dossier ~/PlaylistManager y est déplacé.
+    ROSEWAX_MUSIC_DIR permet d'utiliser un autre dossier (tests, démonstration)."""
+    if os.environ.get("ROSEWAX_MUSIC_DIR"):
+        custom = Path(os.environ["ROSEWAX_MUSIC_DIR"])
+        custom.mkdir(parents=True, exist_ok=True)
+        return custom
     new = Path.home() / "Rosewax"
     if OLD_MUSIC_DIR.is_dir() and not new.exists():
         try:
@@ -39,7 +45,9 @@ MAX_RETRIES = 3
 
 
 def app_dir() -> Path:
-    """Dossier de l'application (historique, reprises d'import)."""
+    """Dossier des données de l'app (historique). ROSEWAX_DATA_DIR permet d'en utiliser un autre."""
+    if os.environ.get("ROSEWAX_DATA_DIR"):
+        return Path(os.environ["ROSEWAX_DATA_DIR"])
     if getattr(sys, "frozen", False):
         return Path(sys.executable).parent
     return Path(__file__).parent
