@@ -20,7 +20,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       icon: Icons.music_note,
       color: kAccentRose,
       title: 'Bienvenue !',
-      body: 'Playlist Manager te permet de télécharger tes playlists YouTube sur ordinateur et de les écouter hors-ligne sur ton téléphone.',
+      body: 'Rosewax récupère tes playlists sur ton ordinateur et te permet de les écouter hors-ligne sur ton téléphone.',
     ),
     _OnboardStep(
       icon: Icons.computer,
@@ -176,7 +176,7 @@ class _OnboardStep extends StatelessWidget {
             const SizedBox(height: 24),
             OutlinedButton.icon(
               onPressed: () => launchUrl(
-                Uri.parse('https://github.com/Yma061/playlist_deezer'),
+                Uri.parse('https://github.com/Yma061/Rosewax'),
                 mode: LaunchMode.externalApplication,
               ),
               icon: const Icon(Icons.open_in_new, size: 18),

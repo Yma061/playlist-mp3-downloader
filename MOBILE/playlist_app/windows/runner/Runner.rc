@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.yma061" "\0"
-            VALUE "FileDescription", "playlist_manager" "\0"
+            VALUE "FileDescription", "rosewax" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "playlist_manager" "\0"
+            VALUE "InternalName", "rosewax" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.yma061. All rights reserved." "\0"
-            VALUE "OriginalFilename", "playlist_manager.exe" "\0"
-            VALUE "ProductName", "playlist_manager" "\0"
+            VALUE "OriginalFilename", "rosewax.exe" "\0"
+            VALUE "ProductName", "rosewax" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

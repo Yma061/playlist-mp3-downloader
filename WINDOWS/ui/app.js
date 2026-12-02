@@ -1,4 +1,4 @@
-// Playlist Manager — interface de bureau.
+// Rosewax — interface de bureau.
 // Tout passe par le serveur local (server.py) : tâches, bibliothèque, synchro.
 
 const I18N = {

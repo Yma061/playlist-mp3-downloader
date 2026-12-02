@@ -1,10 +1,10 @@
-# Playlist Manager — App Flutter (Android)
+# Rosewax — App Flutter (Android)
 
 Application mobile Flutter pour écouter hors-ligne les playlists synchronisées depuis le serveur desktop.
 
 ## Téléchargement
 
-**[⬇ Télécharger l'APK v2.0.0](https://github.com/Yma061/playlist-mp3-downloader/releases/download/v2.0.0/app-release.apk)**
+**[⬇ Télécharger l'APK](https://github.com/Yma061/Rosewax/releases/latest/download/Rosewax.apk)**
 
 ---
 

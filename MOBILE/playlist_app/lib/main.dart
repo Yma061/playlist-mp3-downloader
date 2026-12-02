@@ -17,19 +17,19 @@ void main() {
         ChangeNotifierProvider(create: (_) => AppLocalizations()),
         ChangeNotifierProvider(create: (_) => MusicService()),
       ],
-      child: const PlaylistManagerApp(),
+      child: const RosewaxApp(),
     ),
   );
 }
 
-class PlaylistManagerApp extends StatelessWidget {
-  const PlaylistManagerApp({super.key});
+class RosewaxApp extends StatelessWidget {
+  const RosewaxApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>();
     return MaterialApp(
-      title: 'Playlist Manager',
+      title: 'Rosewax',
       debugShowCheckedModeBanner: false,
       theme:     lightTheme(),
       darkTheme: darkTheme(),

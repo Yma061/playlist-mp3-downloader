@@ -6,10 +6,10 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playlist_manager/main.dart';
+import 'package:rosewax/main.dart';
 import 'package:provider/provider.dart';
-import 'package:playlist_manager/theme/theme_provider.dart';
-import 'package:playlist_manager/l10n/app_localizations.dart';
+import 'package:rosewax/theme/theme_provider.dart';
+import 'package:rosewax/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('App launches smoke test', (WidgetTester tester) async {
@@ -19,9 +19,9 @@ void main() {
           ChangeNotifierProvider(create: (_) => ThemeProvider()),
           ChangeNotifierProvider(create: (_) => AppLocalizations()),
         ],
-        child: const PlaylistManagerApp(),
+        child: const RosewaxApp(),
       ),
     );
-    expect(find.text('Playlist Manager'), findsAny);
+    expect(find.text('Rosewax'), findsAny);
   });
 }

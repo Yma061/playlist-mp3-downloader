@@ -1,4 +1,4 @@
-# Playlist Manager — iOS
+# Rosewax — iOS
 
 > Version iOS en cours de développement.
 

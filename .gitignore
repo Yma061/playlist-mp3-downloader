@@ -22,5 +22,5 @@ playlist excel/
 .idea/
 *.log
 
-# ── Ancien backend en ligne (dépôt privé archivé, plus utilisé) ──────────────
-MOBILE/BACKEND/
+# Configuration de build du .exe (suivie malgré *.spec)
+!WINDOWS/Rosewax.spec

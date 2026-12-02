@@ -4,7 +4,7 @@ Téléchargements et imports lancés depuis l'interface de bureau.
 Une seule tâche tourne à la fois, dans un thread. L'interface suit son état en
 interrogeant le serveur (to_dict) : titres un par un, progression, journal.
 
-Chaque playlist est téléchargée en MP3 dans ~/PlaylistManager/<playlist>/.
+Chaque playlist est téléchargée en MP3 dans ~/Rosewax/<playlist>/.
 """
 import datetime
 import json
@@ -19,8 +19,22 @@ from pathlib import Path
 from matching import find_for_track, track_label
 from sources import SERVICE_NAMES, read_excel, read_playlist
 
-MUSIC_DIR = Path.home() / "PlaylistManager"
-MUSIC_DIR.mkdir(exist_ok=True)
+OLD_MUSIC_DIR = Path.home() / "PlaylistManager"  # nom de l'app avant Rosewax
+
+
+def _music_dir() -> Path:
+    """~/Rosewax ; au premier lancement, l'ancien dossier ~/PlaylistManager y est déplacé."""
+    new = Path.home() / "Rosewax"
+    if OLD_MUSIC_DIR.is_dir() and not new.exists():
+        try:
+            OLD_MUSIC_DIR.rename(new)
+        except OSError:
+            return OLD_MUSIC_DIR  # dossier en cours d'utilisation : on le garde tel quel
+    new.mkdir(exist_ok=True)
+    return new
+
+
+MUSIC_DIR = _music_dir()
 MAX_RETRIES = 3
 
 

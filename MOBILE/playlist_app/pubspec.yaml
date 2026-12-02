@@ -1,5 +1,5 @@
-name: playlist_manager
-description: "Playlist Manager - Download and manage music playlists"
+name: rosewax
+description: "Rosewax - Download and manage music playlists"
 publish_to: 'none'
 
 version: 1.0.0+1

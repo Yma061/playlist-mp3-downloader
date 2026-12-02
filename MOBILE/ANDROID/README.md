@@ -1,11 +1,11 @@
-# Playlist Manager — Android
+# Rosewax — Android
 
 Écoute hors-ligne les playlists synchronisées depuis le serveur desktop.
 
 ## Téléchargement
 
 Dernière version : **v2.0.0**  
-**[⬇ Télécharger l'APK](https://github.com/Yma061/playlist-mp3-downloader/releases/download/v2.0.0/app-release.apk)**
+**[⬇ Télécharger l'APK](https://github.com/Yma061/Rosewax/releases/latest/download/Rosewax.apk)**
 
 > Android 8.0 ou supérieur requis.
 
@@ -31,7 +31,7 @@ Dernière version : **v2.0.0**
 
 ## Utilisation
 
-1. Lance **PlaylistManager.exe** sur ton PC ([télécharger](https://github.com/Yma061/playlist-mp3-downloader/releases/download/v2.0.0/PlaylistManager.exe))
+1. Lance **Rosewax.exe** sur ton PC ([télécharger](https://github.com/Yma061/Rosewax/releases/latest/download/Rosewax.exe))
 2. Télécharge une playlist YouTube depuis l'app desktop (YouTube → MP3)
 3. Connecte ton téléphone et ton PC au **même Wi-Fi**
 4. Ouvre l'app → **Sync bureau** → **Détecter automatiquement**

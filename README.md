@@ -1,4 +1,4 @@
-# 🎵 Playlist Manager
+# 🎵 Rosewax
 
 Récupère tes playlists Spotify, Deezer, Apple Music, SoundCloud ou YouTube en MP3 sur PC, et écoute-les hors-ligne sur Android.
 
@@ -8,14 +8,14 @@ Récupère tes playlists Spotify, Deezer, Apple Music, SoundCloud ou YouTube en 
 
 | Plateforme | Lien |
 |---|---|
-| 🖥️ **Windows** (app desktop) | [PlaylistManager.exe](https://github.com/Yma061/playlist-mp3-downloader/releases/download/v2.0.0/PlaylistManager.exe) |
-| 📱 **Android** (app mobile) | [app-release.apk](https://github.com/Yma061/playlist-mp3-downloader/releases/download/v2.0.0/app-release.apk) |
+| 🖥️ **Windows** (app desktop) | [Rosewax.exe](https://github.com/Yma061/Rosewax/releases/latest/download/Rosewax.exe) |
+| 📱 **Android** (app mobile) | [Rosewax.apk](https://github.com/Yma061/Rosewax/releases/latest/download/Rosewax.apk) |
 
 ---
 
 ## 🔄 Comment ça marche ?
 
-1. Lance **PlaylistManager.exe** sur ton PC
+1. Lance **Rosewax.exe** sur ton PC
 2. **Ajouter une playlist** → colle le lien d'une playlist publique (ou glisse un fichier Excel) → les MP3 arrivent dans ta bibliothèque
 3. Écoute-les directement dans l'app, ou ouvre **Synchro téléphone** pour voir l'adresse de ton PC
 4. Connecte ton téléphone et ton PC au **même Wi-Fi**
@@ -52,7 +52,7 @@ Récupère tes playlists Spotify, Deezer, Apple Music, SoundCloud ou YouTube en 
 
 ## ⚖️ Avertissement
 
-Playlist Manager est un projet personnel, sans lien avec Spotify, Deezer, YouTube, SoundCloud ni Apple.
+Rosewax est un projet personnel, sans lien avec Spotify, Deezer, YouTube, SoundCloud ni Apple.
 Il lit des informations publiques (titres, artistes, durées) et recherche les morceaux sur YouTube Music.
 Télécharger du contenu protégé peut être contraire aux conditions d'utilisation de ces services et au droit d'auteur :
 chaque utilisateur est responsable de l'usage qu'il en fait. Réservez-le à un usage personnel, pour des contenus dont vous avez le droit de disposer.

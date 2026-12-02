@@ -13,7 +13,7 @@
 Si vous découvrez une faille de sécurité dans cette application, **ne créez pas d'issue publique**.
 
 Envoyez un rapport privé via :
-- **GitHub** : [Security Advisories](https://github.com/Yma061/playlist-mp3-downloader/security/advisories/new)
+- **GitHub** : [Security Advisories](https://github.com/Yma061/Rosewax/security/advisories/new)
 
 ### Informations à inclure
 

@@ -1,6 +1,6 @@
 {
-    "name": "playlist_manager",
-    "short_name": "playlist_manager",
+    "name": "rosewax",
+    "short_name": "rosewax",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

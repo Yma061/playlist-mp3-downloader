@@ -1,5 +1,5 @@
 """
-Playlist Manager — Serveur de synchronisation Wi-Fi
+Rosewax — Serveur de synchronisation Wi-Fi
 Démarré automatiquement par l'application desktop.
 Interface web : http://localhost:8888
 """
@@ -18,8 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
-MUSIC_DIR = Path.home() / "PlaylistManager"
-MUSIC_DIR.mkdir(exist_ok=True)
+from jobs import MUSIC_DIR  # noqa: E402  (~/Rosewax, avec reprise de l'ancien dossier)
 PORT = 8888
 
 if getattr(sys, "frozen", False):
@@ -49,7 +48,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Playlist Manager", lifespan=lifespan)
+app = FastAPI(title="Rosewax", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -219,7 +218,7 @@ async def _download_task(job_id: str, url: str, playlist_name: str):
 @app.get("/manifest.json")
 def manifest():
     data = {
-        "name": "Playlist Manager",
+        "name": "Rosewax",
         "short_name": "Playlist",
         "start_url": "/",
         "display": "standalone",
@@ -303,7 +302,7 @@ HTML = r"""<!DOCTYPE html>
 <meta name="apple-mobile-web-app-title" content="Playlist">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Playlist Manager</title>
+<title>Rosewax</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,sans-serif;background:#17171C;color:#F5F3F4;min-height:100vh;padding:24px;padding-bottom:100px}
@@ -357,7 +356,7 @@ HTML = r"""<!DOCTYPE html>
 </style>
 </head>
 <body>
-<h1>🎵 Playlist Manager</h1>
+<h1>🎵 Rosewax</h1>
 
 <div id="install-banner">
   📲 <strong>iPhone :</strong> Appuyez sur <strong>⎙ Partager</strong> puis <strong>« Sur l'écran d'accueil »</strong> pour installer l'app.
@@ -688,13 +687,13 @@ async def _start_mdns(ip: str, port: int):
         zc = AsyncZeroconf()
         info = ServiceInfo(
             "_playlist._tcp.local.",
-            "PlaylistManager._playlist._tcp.local.",
+            "Rosewax._playlist._tcp.local.",
             addresses=[socket.inet_aton(ip)],
             port=port,
             properties={"version": b"1"},
         )
         await zc.async_register_service(info)
-        print(f"[mDNS] Annoncé : PlaylistManager @ {ip}:{port}")
+        print(f"[mDNS] Annoncé : Rosewax @ {ip}:{port}")
     except Exception as e:
         print(f"[mDNS] Non disponible : {e}")
 

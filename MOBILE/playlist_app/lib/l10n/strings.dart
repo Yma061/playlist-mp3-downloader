@@ -1,6 +1,6 @@
 const Map<String, Map<String, dynamic>> kStrings = {
   'fr': {
-    'app_title':        'Playlist Manager',
+    'app_title':        'Rosewax',
     'choose_action':    'Choisissez une action',
     'choose_platform':  'Choisissez votre plateforme',
     'back':             'Retour',
@@ -137,7 +137,7 @@ const Map<String, Map<String, dynamic>> kStrings = {
     'delete':               'Supprimer',
   },
   'en': {
-    'app_title':        'Playlist Manager',
+    'app_title':        'Rosewax',
     'choose_action':    'Choose an action',
     'choose_platform':  'Choose your platform',
     'back':             'Back',

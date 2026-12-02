@@ -1,5 +1,5 @@
 """
-Playlist Manager — nouvelle interface de bureau.
+Rosewax — interface de bureau.
 
 Démarre le serveur local (server.py, port 8888) puis ouvre une fenêtre native
 qui affiche l'interface HTML du dossier ui/ (moteur WebView2 d'Edge).
@@ -34,7 +34,7 @@ def main():
         sys.exit(1)
 
     webview.create_window(
-        "Playlist Manager",
+        "Rosewax",
         URL,
         width=1240,
         height=800,

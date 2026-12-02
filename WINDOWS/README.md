@@ -1,4 +1,4 @@
-# Playlist Manager
+# Rosewax
 
 > 🇫🇷 [Version française disponible ici](README_FR.md)
 
@@ -7,7 +7,7 @@ A Windows GUI application to download and manage music playlists, with a built-i
 ## Download
 
 Latest version: **v2.0.0**  
-**[⬇ Download PlaylistManager.exe](https://github.com/Yma061/playlist-mp3-downloader/releases/download/v2.0.0/PlaylistManager.exe)**
+**[⬇ Download Rosewax.exe](https://github.com/Yma061/Rosewax/releases/latest/download/Rosewax.exe)**
 
 > Windows only — no installation required, just double-click to launch.
 
@@ -38,7 +38,7 @@ Paste a public playlist link: the service is detected automatically.
 | YouTube | Yes | No |
 
 - For Spotify, Deezer and Apple Music, each track is searched on YouTube Music and the right version is picked (title, artist, duration; live, karaoke and cover versions are rejected).
-- 192 kbps MP3 with title, artist and album tags, saved to `~/PlaylistManager/<playlist>/`.
+- 192 kbps MP3 with title, artist and album tags, saved to `~/Rosewax/<playlist>/`.
 - No account or API key: the playlist just has to be public.
 
 ### 📊 From an Excel file
@@ -56,7 +56,7 @@ All downloaded playlists, with a built-in player (play, next, previous, volume) 
 
 ## Interface
 
-- Playlist Manager visual identity (Inter font, rose and silver)
+- Rosewax visual identity (Inter font, rose and silver)
 - Track-by-track progress: in progress, downloaded, not found, with estimated time left
 - "Retry missing tracks" button and `non_trouves.txt` file
 - Dark / light theme, FR / EN language
@@ -76,7 +76,7 @@ python app.py
 ### Build .exe
 
 ```bash
-pyinstaller PlaylistManager.spec
+pyinstaller Rosewax.spec
 ```
 
 ---

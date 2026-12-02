@@ -1,4 +1,4 @@
-package com.yma061.playlist_manager
+package com.yma061.rosewax
 
 import io.flutter.embedding.android.FlutterActivity
 
