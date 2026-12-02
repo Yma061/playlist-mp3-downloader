@@ -4,12 +4,9 @@ Téléchargements et imports lancés depuis l'interface de bureau.
 Une seule tâche tourne à la fois, dans un thread. L'interface suit son état en
 interrogeant le serveur (to_dict) : titres un par un, progression, journal.
 
-Deux destinations :
-  - « mp3 »     : fichiers MP3 dans ~/PlaylistManager/<playlist>/ ;
-  - « youtube » : playlist privée sur le compte YouTube de l'utilisateur.
+Chaque playlist est téléchargée en MP3 dans ~/PlaylistManager/<playlist>/.
 """
 import datetime
-import hashlib
 import json
 import random
 import re
@@ -78,10 +75,10 @@ class StopRequested(Exception):
 class Job:
     def __init__(self, kind: str, service: str, name: str = ""):
         self.id = str(time.time_ns())
-        self.kind = kind            # "mp3" ou "youtube"
+        self.kind = kind            # "mp3" (seule destination)
         self.service = service      # spotify, deezer, … ou excel
         self.name = name
-        self.status = "preparing"   # preparing, running, done, stopped, quota, error
+        self.status = "preparing"   # preparing, running, done, stopped, error
         self.message = ""
         self.items: list[dict] = []   # morceaux bruts (voir sources.py)
         self.tracks: list[dict] = []  # état affiché : label, state, note, num
@@ -185,16 +182,12 @@ def _launch(job: Job, target, *args):
 
 # ── Lancement ─────────────────────────────────────────────────────────────────
 
-def start_link_job(url: str, dest: str, name: str = "") -> Job:
+def start_link_job(url: str, name: str = "") -> Job:
     from sources import detect_service
     service = detect_service(url)
     if not service:
         raise ValueError("Lien non reconnu.")
-    if dest not in ("mp3", "youtube"):
-        raise ValueError("Destination inconnue.")
-    if dest == "youtube" and service == "youtube":
-        raise ValueError("Une playlist YouTube se télécharge en MP3.")
-    job = Job(dest, service, name.strip())
+    job = Job("mp3", service, name.strip())
 
     def run(job: Job):
         job.log(f"Lecture de la playlist {SERVICE_NAMES[service]}…")
@@ -203,10 +196,7 @@ def start_link_job(url: str, dest: str, name: str = "") -> Job:
         job.set_items(playlist["tracks"])
         job.log(f"{len(job.items)} titres trouvés dans « {job.name} ».")
         job.status = "running"
-        if dest == "mp3":
-            _run_mp3(job)
-        else:
-            _run_youtube(job, url)
+        _run_mp3(job)
 
     return _launch(job, run)
 
@@ -363,75 +353,3 @@ def _run_mp3(job: Job):
     if ok:
         _save_history({"mode": job.service, "name": job.name, "count": ok,
                        "date": datetime.date.today().strftime("%d/%m/%Y"), "path": job.folder})
-
-
-# ── Playlist YouTube ──────────────────────────────────────────────────────────
-
-def _run_youtube(job: Job, url: str):
-    from youtube import QuotaExceededError, add_videos, create_playlist, get_youtube_service
-
-    key = hashlib.sha1(url.encode()).hexdigest()[:12]
-    progress_file = app_dir() / f"progression_{job.service}_{key}.json"
-    progress = {}
-    if progress_file.exists():
-        progress = json.loads(progress_file.read_text(encoding="utf-8"))
-
-    job.log("Connexion au compte YouTube…")
-    youtube = get_youtube_service()
-
-    start = progress.get("completed", 0)
-    playlist_id = progress.get("playlist_id_yt")
-    if start and playlist_id:
-        job.log(f"Reprise : {start} titre(s) déjà ajouté(s).")
-        for i in range(min(start, len(job.items))):
-            job.mark(i, "skip", "déjà ajouté")
-    else:
-        start = 0
-        playlist_id = create_playlist(youtube, job.name)
-        job.log(f"Playlist YouTube « {job.name} » créée.")
-
-    def save(completed: int):
-        progress_file.write_text(json.dumps({"playlist_id_yt": playlist_id, "completed": completed,
-                                             "total": len(job.items)}), encoding="utf-8")
-    save(start)
-
-    for i in range(start, len(job.items)):
-        job.check_stop()
-        label = job.tracks[i]["label"]
-        job.mark(i, "run")
-        added = []
-        try:
-            add_videos(youtube, playlist_id, [job.items[i]], on_success=lambda _n: added.append(True))
-        except QuotaExceededError:
-            job.mark(i, "wait")
-            job.status = "quota"
-            job.message = (f"Limite quotidienne YouTube atteinte après {i} titres. "
-                           "Relancez demain avec le même lien : l'import reprendra ici.")
-            job.log(job.message)
-            return
-        job.mark(i, "ok" if added else "fail", "" if added else "introuvable")
-        job.log(("Ajouté : " if added else "Introuvable : ") + label)
-        save(i + 1)
-
-    progress_file.unlink(missing_ok=True)
-    ok = sum(t["state"] in ("ok", "skip") for t in job.tracks)
-    job.message = f"{ok} titre(s) ajoutés à la playlist YouTube « {job.name} »"
-    job.folder = f"https://www.youtube.com/playlist?list={playlist_id}"
-    _save_history({"mode": job.service, "name": job.name, "count": ok,
-                   "date": datetime.date.today().strftime("%d/%m/%Y"), "path": job.folder})
-
-
-# ── Compte YouTube ────────────────────────────────────────────────────────────
-
-def youtube_connected() -> bool:
-    try:
-        from youtube import _load_token
-        return _load_token() is not None
-    except Exception:
-        return False
-
-
-def youtube_login():
-    """Ouvre la page de connexion Google dans le navigateur (bloquant)."""
-    from youtube import get_youtube_service
-    get_youtube_service()

@@ -29,17 +29,17 @@ On first launch, a UAC prompt will appear to allow port 8888 through the firewal
 ### 🔗 Add a playlist from a link
 Paste a public playlist link: the service is detected automatically.
 
-| Service | MP3 files | YouTube playlist | Developer account |
-|---|---|---|---|
-| Spotify | Yes | Yes | No |
-| Deezer | Yes | Yes | No |
-| Apple Music | Yes | Yes | No |
-| SoundCloud | Yes | Yes | No |
-| YouTube | Yes | — | No |
+| Service | MP3 files | Account needed |
+|---|---|---|
+| Spotify | Yes | No |
+| Deezer | Yes | No |
+| Apple Music | Yes | No |
+| SoundCloud | Yes | No |
+| YouTube | Yes | No |
 
 - For Spotify, Deezer and Apple Music, each track is searched on YouTube Music and the right version is picked (title, artist, duration; live, karaoke and cover versions are rejected).
 - 192 kbps MP3 with title, artist and album tags, saved to `~/PlaylistManager/<playlist>/`.
-- YouTube playlist: Google sign-in in the browser on the first import, automatic resume if the daily API quota is reached.
+- No account or API key: the playlist just has to be public.
 
 ### 📊 From an Excel file
 Drop an `.xlsx` file: pick the sheet, the column and the first row, then download as MP3 in file order.
@@ -83,7 +83,7 @@ pyinstaller PlaylistManager.spec
 
 ## Technologies
 
-Python · pywebview (WebView2) · HTML/CSS · yt-dlp · FastAPI · uvicorn · ytmusicapi · Deezer API · Spotify · SoundCloud · Apple Music · YouTube Data API v3 · openpyxl · keyring · PyInstaller
+Python · pywebview (WebView2) · HTML/CSS · yt-dlp · FastAPI · uvicorn · ytmusicapi · Deezer API · Spotify · SoundCloud · Apple Music · mutagen · openpyxl · PyInstaller
 
 ---
 

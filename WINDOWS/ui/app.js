@@ -23,25 +23,21 @@ const I18N = {
     "home.c3.t": "Envoyer sur le téléphone", "home.c3.d": "L’app Android détecte l’ordinateur toute seule, sur le même Wi-Fi.",
     "home.recent": "Activité récente", "home.empty": "Aucune activité pour l’instant. Ajoutez votre première playlist !",
     "add.kicker": "Ajouter une playlist", "add.title": "Collez un lien de playlist",
-    "add.lead": "Le service est reconnu automatiquement. Choisissez ensuite si vous voulez les fichiers MP3 ou une playlist sur votre compte YouTube.",
+    "add.lead": "Le service est reconnu automatiquement. Chaque titre est retrouvé et téléchargé en MP3, avec sa pochette, dans votre bibliothèque.",
     "add.ph": "https://open.spotify.com/playlist/…", "add.paste": "Coller",
-    "add.dest": "Destination", "add.dest.mp3": "Fichiers MP3", "add.dest.yt": "Playlist YouTube",
     "add.name": "Nom de la playlist", "add.name.ph": "Laissez vide pour garder le nom d’origine",
     "add.start": "Lancer", "add.help": "Où trouver le lien ?",
     "add.unknown": "Lien non reconnu. Services acceptés : Spotify, Deezer, Apple Music, SoundCloud, YouTube.",
     "add.found": "{svc} détecté",
     "job.stop": "Arrêter", "job.log": "Journal détaillé", "job.retry": "Réessayer les titres manquants",
-    "job.openFolder": "Ouvrir le dossier", "job.openYt": "Voir sur YouTube", "job.reading": "Lecture de la playlist…",
+    "job.openFolder": "Ouvrir le dossier", "job.reading": "Lecture de la playlist…",
     "job.lessMin": "moins d’une minute", "job.mins": "{n} min",
-    "job.st.done": "Terminé :", "job.st.stopped": "Arrêté :", "job.st.error": "Erreur :", "job.st.quota": "Quota YouTube atteint :",
+    "job.st.done": "Terminé :", "job.st.stopped": "Arrêté :", "job.st.error": "Erreur :",
     "job.st.running": "", "job.st.preparing": "",
     "xl.name.ph": "Obligatoire : nom du dossier créé",
-    "yt.connected": "Compte connecté : les imports vers YouTube sont prêts.", "yt.reconnect": "Changer de compte",
-    "yt.browser": "Terminez la connexion dans votre navigateur.",
-    "yt.willLogin": "Une page de connexion Google va s’ouvrir dans votre navigateur.",
     "job.stats": "{done} / {total} titres · {fail} introuvable(s) · environ {eta} restante(s)",
     "job.doneStats": "{done} titres téléchargés · {fail} introuvable(s)",
-    "job.sub": "{svc} → {dest}", "job.finished": "Terminé !",
+    "job.sub": "{svc} → fichiers MP3", "job.finished": "Terminé !",
     "xl.kicker": "Depuis Excel", "xl.title": "Téléchargez une liste depuis Excel",
     "xl.lead": "Chaque ligne de la colonne choisie est recherchée sur YouTube Music et téléchargée en MP3, dans l’ordre du fichier.",
     "xl.drop": "Glissez votre fichier Excel ici", "xl.drop.sub": "ou cliquez pour le choisir (.xlsx)",
@@ -63,7 +59,6 @@ const I18N = {
     "set.lang": "Langue", "set.lang.sub": "Langue de l’interface.",
     "set.theme": "Thème", "set.theme.sub": "Sombre comme le site, ou clair.", "set.dark": "Sombre", "set.light": "Clair",
     "set.folder": "Dossier de musique", "set.open": "Ouvrir",
-    "set.yt": "Compte YouTube", "set.yt.sub": "Nécessaire pour créer des playlists YouTube.", "set.yt.btn": "Se connecter",
     "set.legal": "Utilisez uniquement des contenus que vous possédez ou que vous êtes autorisé à télécharger. Le respect des droits d’auteur et des conditions des plateformes relève de chaque utilisateur.",
     "help.title": "Où trouver le lien d’une playlist ?",
     "help.s1": "Ouvrez la playlist dans l’app ou sur le site du service.",
@@ -94,25 +89,21 @@ const I18N = {
     "home.c3.t": "Send to your phone", "home.c3.d": "The Android app finds your computer on its own, on the same Wi-Fi.",
     "home.recent": "Recent activity", "home.empty": "No activity yet. Add your first playlist!",
     "add.kicker": "Add a playlist", "add.title": "Paste a playlist link",
-    "add.lead": "The service is detected automatically. Then choose MP3 files or a playlist on your YouTube account.",
+    "add.lead": "The service is detected automatically. Each track is found and downloaded as MP3, with its cover, into your library.",
     "add.ph": "https://open.spotify.com/playlist/…", "add.paste": "Paste",
-    "add.dest": "Destination", "add.dest.mp3": "MP3 files", "add.dest.yt": "YouTube playlist",
     "add.name": "Playlist name", "add.name.ph": "Leave empty to keep the original name",
     "add.start": "Start", "add.help": "Where do I find the link?",
     "add.unknown": "Link not recognised. Supported: Spotify, Deezer, Apple Music, SoundCloud, YouTube.",
     "add.found": "{svc} detected",
     "job.stop": "Stop", "job.log": "Detailed log", "job.retry": "Retry missing tracks",
-    "job.openFolder": "Open folder", "job.openYt": "View on YouTube", "job.reading": "Reading the playlist…",
+    "job.openFolder": "Open folder", "job.reading": "Reading the playlist…",
     "job.lessMin": "less than a minute", "job.mins": "{n} min",
-    "job.st.done": "Done:", "job.st.stopped": "Stopped:", "job.st.error": "Error:", "job.st.quota": "YouTube quota reached:",
+    "job.st.done": "Done:", "job.st.stopped": "Stopped:", "job.st.error": "Error:",
     "job.st.running": "", "job.st.preparing": "",
     "xl.name.ph": "Required: name of the folder created",
-    "yt.connected": "Account connected: YouTube imports are ready.", "yt.reconnect": "Switch account",
-    "yt.browser": "Finish signing in in your browser.",
-    "yt.willLogin": "A Google sign-in page will open in your browser.",
     "job.stats": "{done} / {total} tracks · {fail} not found · about {eta} left",
     "job.doneStats": "{done} tracks downloaded · {fail} not found",
-    "job.sub": "{svc} → {dest}", "job.finished": "Done!",
+    "job.sub": "{svc} → MP3 files", "job.finished": "Done!",
     "xl.kicker": "From Excel", "xl.title": "Download a list from Excel",
     "xl.lead": "Each row of the chosen column is searched on YouTube Music and downloaded as MP3, in file order.",
     "xl.drop": "Drop your Excel file here", "xl.drop.sub": "or click to choose it (.xlsx)",
@@ -134,7 +125,6 @@ const I18N = {
     "set.lang": "Language", "set.lang.sub": "Interface language.",
     "set.theme": "Theme", "set.theme.sub": "Dark like the website, or light.", "set.dark": "Dark", "set.light": "Light",
     "set.folder": "Music folder", "set.open": "Open",
-    "set.yt": "YouTube account", "set.yt.sub": "Needed to create YouTube playlists.", "set.yt.btn": "Sign in",
     "set.legal": "Only use content you own or are allowed to download. Respecting copyright and platform terms is each user’s responsibility.",
     "help.title": "Where do I find a playlist link?",
     "help.s1": "Open the playlist in the service’s app or website.",
@@ -233,14 +223,7 @@ function detect() {
   else if (detected) out.innerHTML = `<span class="svc" style="background:${detected.color}"></span><strong>${t("add.found", { svc: detected.name })}</strong>`;
   else out.innerHTML = `<span class="muted">${t("add.unknown")}</span>`;
   $("#dest-wrap").hidden = !detected;
-  // Une playlist YouTube se télécharge en MP3 ; l'import YouTube n'a de sens que depuis un autre service.
-  const yt = $('#dest button[data-dest="youtube"]');
-  yt.hidden = detected?.id === "youtube";
-  if (yt.hidden) setDest("mp3");
 }
-let dest = "mp3";
-function setDest(d) { dest = d; $$("#dest button").forEach(b => b.classList.toggle("on", b.dataset.dest === d)); }
-$$("#dest button").forEach(b => b.addEventListener("click", () => setDest(b.dataset.dest)));
 $("#link").addEventListener("input", detect);
 $("#paste").addEventListener("click", async () => {
   try { $("#link").value = (await navigator.clipboard.readText()).trim(); detect(); } catch {}
@@ -281,9 +264,8 @@ function renderJob() {
 
   const doneN = job.ok + job.failed;
   const pct = job.total ? Math.round((doneN / job.total) * 100) : 0;
-  const destLabel = t(job.kind === "mp3" ? "add.dest.mp3" : "add.dest.yt");
   $("#job-title").textContent = job.name || t("job.reading");
-  $("#job-sub").textContent = t("job.sub", { svc: job.service_name, dest: destLabel });
+  $("#job-sub").textContent = t("job.sub", { svc: job.service_name });
   $("#job-bar").style.width = `${job.status === "preparing" ? 4 : pct}%`;
   $("#job-stats").textContent =
     job.status === "preparing" ? t("job.reading")
@@ -293,14 +275,14 @@ function renderJob() {
   const msg = $("#job-msg");
   const finished = !running(job);
   msg.hidden = !(finished && (job.message || job.status === "error"));
-  msg.className = `notice ${job.status === "error" || job.status === "quota" ? "error" : ""}`;
+  msg.className = `notice ${job.status === "error" ? "error" : ""}`;
   msg.innerHTML = `<strong>${esc(t("job.st." + job.status))}</strong> ${esc(job.message || "")}`;
 
   $("#stop").hidden = finished;
   $("#job-retry").hidden = !job.can_retry;
   const open = $("#job-open");
   open.hidden = !(finished && job.folder);
-  open.textContent = t(job.kind === "mp3" ? "job.openFolder" : "job.openYt");
+  open.textContent = t("job.openFolder");
 
   // Liste des titres : on ne la reconstruit que si elle a changé.
   const sig = job.tracks.map(tr => tr.state + tr.note).join("|");
@@ -362,17 +344,16 @@ async function startJob(request, view) {
 }
 
 $("#start").addEventListener("click", () => {
-  if (dest === "youtube" && !ytConnected) toast(t("yt.willLogin"));
   startJob(() => api("/api/jobs", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ url: $("#link").value.trim(), dest, name: $("#pl-name").value.trim() }),
+    body: JSON.stringify({ url: $("#link").value.trim(), name: $("#pl-name").value.trim() }),
   }), "add");
 });
 $("#stop").addEventListener("click", () => job && api(`/api/jobs/${job.id}/stop`, { method: "POST" }).catch(e => toast(e.message)));
 $("#job-retry").addEventListener("click", () => startJob(() => api(`/api/jobs/${job.id}/retry`, { method: "POST" }), jobView));
 $("#job-open").addEventListener("click", () => {
   // Le nom du dossier peut différer du nom affiché (caractères interdits retirés).
-  openTarget(job.kind === "mp3" ? job.folder.split(/[\\/]/).pop() : job.folder);
+  openTarget(job.folder.split(/[\\/]/).pop());
 });
 $("#side-job").addEventListener("click", () => go(jobView));
 
@@ -430,25 +411,7 @@ $("#xl-start").addEventListener("click", () => {
   startJob(() => api(`/api/jobs/excel?${q}`, { method: "POST", body: xlData }), "excel");
 });
 
-// ── Compte YouTube & dossier ────────────────────────────────────────────────
-let ytConnected = false;
-async function loadYtStatus() {
-  try { ytConnected = (await api("/api/youtube/status")).connected; } catch {}
-  $("#yt-status").textContent = t(ytConnected ? "yt.connected" : "set.yt.sub");
-  $("#yt-login").textContent = t(ytConnected ? "yt.reconnect" : "set.yt.btn");
-}
-$("#yt-login").addEventListener("click", async () => {
-  try {
-    await api("/api/youtube/login", { method: "POST" });
-    toast(t("yt.browser"));
-    // La connexion se termine dans le navigateur : on vérifie régulièrement.
-    let n = 0;
-    const check = setInterval(async () => {
-      await loadYtStatus();
-      if (ytConnected || ++n > 60) clearInterval(check);
-    }, 3000);
-  } catch (e) { toast(e.message); }
-});
+// ── Dossier de musique ──────────────────────────────────────────────────────
 $("#open-music").addEventListener("click", () => openTarget(""));
 
 // ── Bibliothèque & lecteur ──────────────────────────────────────────────────
@@ -724,7 +687,6 @@ applyI18n();
 loadInfo();
 loadHistory();
 loadLibrary();
-loadYtStatus();
 // Si une tâche tourne déjà (fenêtre rechargée), on reprend son suivi.
 api("/api/jobs/current").then(j => {
   if (j) { job = j; jobView = j.service === "excel" ? "excel" : "add"; renderJob(); poll(); }

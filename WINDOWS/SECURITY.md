@@ -24,8 +24,7 @@ Envoyez un rapport privé via :
 
 ## Ce qui est hors périmètre
 
-- Extraction du `client_secret.json` depuis le `.exe` — limitation connue et documentée de PyInstaller pour les applications desktop OAuth. Le secret d'une application de bureau n'est pas considéré comme confidentiel selon la spécification OAuth 2.0.
-- Problèmes liés à des dépendances tierces (yt-dlp, spotdl, etc.) — signalez-les directement à leurs mainteneurs.
+- Problèmes liés à des dépendances tierces (yt-dlp, ytmusicapi, etc.) — signalez-les directement à leurs mainteneurs.
 
 ## Délai de réponse
 

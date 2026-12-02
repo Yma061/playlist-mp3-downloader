@@ -1,6 +1,6 @@
 # 🎵 Playlist Manager
 
-Télécharge tes playlists YouTube sur PC et écoute-les hors-ligne sur Android.
+Récupère tes playlists Spotify, Deezer, Apple Music, SoundCloud ou YouTube en MP3 sur PC, et écoute-les hors-ligne sur Android.
 
 ---
 
@@ -16,8 +16,8 @@ Télécharge tes playlists YouTube sur PC et écoute-les hors-ligne sur Android.
 ## 🔄 Comment ça marche ?
 
 1. Lance **PlaylistManager.exe** sur ton PC
-2. Télécharge une playlist YouTube via l'app (YouTube → MP3)
-3. Clique sur **📱 Télécharger sur mobile** → l'interface web s'ouvre sur `http://localhost:8888`
+2. **Ajouter une playlist** → colle le lien d'une playlist publique (ou glisse un fichier Excel) → les MP3 arrivent dans ta bibliothèque
+3. Écoute-les directement dans l'app, ou ouvre **Synchro téléphone** pour voir l'adresse de ton PC
 4. Connecte ton téléphone et ton PC au **même Wi-Fi**
 5. Ouvre l'app Android → **Sync bureau** → **Détecter automatiquement**
 6. Sélectionne ta playlist → **Synchroniser**

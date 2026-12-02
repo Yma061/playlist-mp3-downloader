@@ -599,7 +599,6 @@ def get_info():
 
 class JobRequest(BaseModel):
     url: str
-    dest: str = "mp3"
     name: str = ""
 
 
@@ -621,7 +620,7 @@ def _start(fn, *args):
 
 @app.post("/api/jobs", dependencies=_desktop)
 def create_job(req: JobRequest):
-    return _start(jobs.start_link_job, req.url.strip(), req.dest, req.name)
+    return _start(jobs.start_link_job, req.url.strip(), req.name)
 
 
 @app.post("/api/excel/sheets", dependencies=_desktop)
@@ -661,30 +660,14 @@ def retry_job(job_id: str):
     return _start(jobs.retry_failed, job_id)
 
 
-@app.get("/api/youtube/status", dependencies=_desktop)
-def youtube_status():
-    return {"connected": jobs.youtube_connected()}
-
-
-@app.post("/api/youtube/login", dependencies=_desktop)
-def youtube_login():
-    import threading
-    threading.Thread(target=jobs.youtube_login, daemon=True).start()
-    return {"ok": True}
-
-
 class OpenRequest(BaseModel):
     target: str = ""
 
 
 @app.post("/api/open", dependencies=_desktop)
 def open_target(req: OpenRequest):
-    """Ouvre le dossier de musique, une playlist ou la playlist YouTube créée."""
+    """Ouvre le dossier de musique ou celui d'une playlist."""
     import os
-    import webbrowser
-    if req.target.startswith("https://www.youtube.com/"):
-        webbrowser.open(req.target)
-        return {"ok": True}
     path = (MUSIC_DIR / req.target).resolve() if req.target else MUSIC_DIR
     if MUSIC_DIR.resolve() not in (path, *path.parents) or not path.exists():
         raise HTTPException(status_code=404, detail="Dossier introuvable.")

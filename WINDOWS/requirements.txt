@@ -13,15 +13,6 @@ beautifulsoup4==4.14.3
 # Recherche des morceaux sur YouTube Music (sans compte)
 ytmusicapi==1.11.5
 
-# API YouTube (Google)
-google-api-python-client==2.190.0
-google-auth==2.48.0
-google-auth-oauthlib==1.2.4
-google-auth-httplib2==0.3.0
-
-# Stockage sécurisé du token OAuth (Windows Credential Manager)
-keyring==25.7.0
-
 # Serveur Wi-Fi (synchronisation avec le téléphone)
 fastapi==0.115.0
 uvicorn[standard]==0.30.0
